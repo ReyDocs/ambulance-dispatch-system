@@ -1,0 +1,30 @@
+ambulance-dispatch/
+├── README.md                      # how to run, member names
+├── backend/
+│   ├── main.py                    # FastAPI app: routes only
+│   ├── requirements.txt           # fastapi, uvicorn
+│   ├── data/
+│   │   └── network.json           # nodes (name, x, y, details) + edges (from, to, weight)
+│   └── core/                      # all your own algorithm code
+│       ├── __init__.py
+│       ├── graph.py               # Graph class (adjacency list)
+│       ├── hash_table.py          # HashTable with chaining
+│       ├── min_heap.py            # priority queue for Dijkstra
+│       ├── dijkstra.py            # shortest path
+│       ├── kruskal.py             # MST (includes union-find)
+│       └── loader.py              # reads network.json, builds graph + hash table
+└── frontend/
+    ├── package.json
+    ├── vite.config.js             # includes the dev proxy to the backend
+    ├── index.html
+    └── src/
+        ├── main.jsx
+        ├── App.jsx                # top-level layout and state
+        ├── api.js                 # fetch wrappers: getGraph, getPath, getMst, getNode
+        ├── components/
+        │   ├── GraphCanvas.jsx    # SVG: draws nodes, edges, highlights
+        │   ├── RoutePanel.jsx     # From/To dropdowns, Find Route button, total
+        │   ├── MstPanel.jsx       # toggle and total weight of the network
+        │   └── NodeInfoCard.jsx   # lookup search box and details from the hash table
+        └── styles/
+            └── app.css
