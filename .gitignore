@@ -3,4 +3,5 @@ dist/
 .venv/
 __pycache__/
 *.pyc
-docs/agents/CLAUDE.md
+docs/agents/
+CLAUDE.md
