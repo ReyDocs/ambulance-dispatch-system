@@ -1,6 +1,9 @@
+/* Group members: <MEMBERS> */
+// Entry point: mounts <App /> and loads Leaflet's and our styles.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import 'leaflet/dist/leaflet.css'
 import './styles/app.css'
 
 createRoot(document.getElementById('root')).render(
