@@ -1,0 +1,427 @@
+{
+  "_note": "SAMPLE DATA for development only. Coordinates are approximate; minutes, km, beds, levels, ambulances and populations are invented. Replace with network.json built by tools/build_network.py.",
+  "nodes": [
+    {
+      "name": "Southern Philippines Medical Center",
+      "type": "hospital",
+      "lat": 7.0985,
+      "lng": 125.6195,
+      "district": "Poblacion",
+      "address": "SAMPLE address",
+      "beds": 1500,
+      "level": 3
+    },
+    {
+      "name": "Davao Doctors Hospital",
+      "type": "hospital",
+      "lat": 7.07,
+      "lng": 125.604,
+      "district": "Poblacion",
+      "address": "SAMPLE address",
+      "beds": 350,
+      "level": 3
+    },
+    {
+      "name": "Brokenshire Medical Center",
+      "type": "hospital",
+      "lat": 7.082,
+      "lng": 125.598,
+      "district": "Talomo",
+      "address": "SAMPLE address",
+      "beds": 250,
+      "level": 2
+    },
+    {
+      "name": "San Pedro Hospital",
+      "type": "hospital",
+      "lat": 7.078,
+      "lng": 125.613,
+      "district": "Poblacion",
+      "address": "SAMPLE address",
+      "beds": 300,
+      "level": 2
+    },
+    {
+      "name": "Davao Medical School Foundation Hospital",
+      "type": "hospital",
+      "lat": 7.1,
+      "lng": 125.625,
+      "district": "Buhangin",
+      "address": "SAMPLE address",
+      "beds": 150,
+      "level": 1
+    },
+    {
+      "name": "Hospital (Toril area)",
+      "type": "hospital",
+      "lat": 7.02,
+      "lng": 125.5,
+      "district": "Toril",
+      "address": "SAMPLE address",
+      "beds": 60,
+      "level": 1
+    },
+    {
+      "name": "Station - Poblacion",
+      "type": "station",
+      "lat": 7.076,
+      "lng": 125.617,
+      "district": "Poblacion",
+      "address": "SAMPLE address",
+      "ambulances": 6
+    },
+    {
+      "name": "Station - Buhangin",
+      "type": "station",
+      "lat": 7.116,
+      "lng": 125.618,
+      "district": "Buhangin",
+      "address": "SAMPLE address",
+      "ambulances": 4
+    },
+    {
+      "name": "Station - Toril",
+      "type": "station",
+      "lat": 7.015,
+      "lng": 125.493,
+      "district": "Toril",
+      "address": "SAMPLE address",
+      "ambulances": 3
+    },
+    {
+      "name": "Station - Calinan",
+      "type": "station",
+      "lat": 7.192,
+      "lng": 125.458,
+      "district": "Calinan",
+      "address": "SAMPLE address",
+      "ambulances": 2
+    },
+    {
+      "name": "Station - Bunawan",
+      "type": "station",
+      "lat": 7.24,
+      "lng": 125.646,
+      "district": "Bunawan",
+      "address": "SAMPLE address",
+      "ambulances": 2
+    },
+    {
+      "name": "Poblacion",
+      "type": "barangay",
+      "lat": 7.0731,
+      "lng": 125.6128,
+      "district": "Poblacion",
+      "address": "SAMPLE address",
+      "population": 20000
+    },
+    {
+      "name": "Agdao",
+      "type": "barangay",
+      "lat": 7.087,
+      "lng": 125.622,
+      "district": "Agdao",
+      "address": "SAMPLE address",
+      "population": 18000
+    },
+    {
+      "name": "Buhangin",
+      "type": "barangay",
+      "lat": 7.113,
+      "lng": 125.613,
+      "district": "Buhangin",
+      "address": "SAMPLE address",
+      "population": 25000
+    },
+    {
+      "name": "Bunawan",
+      "type": "barangay",
+      "lat": 7.237,
+      "lng": 125.642,
+      "district": "Bunawan",
+      "address": "SAMPLE address",
+      "population": 15000
+    },
+    {
+      "name": "Paquibato",
+      "type": "barangay",
+      "lat": 7.32,
+      "lng": 125.49,
+      "district": "Paquibato",
+      "address": "SAMPLE address",
+      "population": 6000
+    },
+    {
+      "name": "Baguio",
+      "type": "barangay",
+      "lat": 7.17,
+      "lng": 125.41,
+      "district": "Baguio",
+      "address": "SAMPLE address",
+      "population": 7000
+    },
+    {
+      "name": "Calinan",
+      "type": "barangay",
+      "lat": 7.189,
+      "lng": 125.453,
+      "district": "Calinan",
+      "address": "SAMPLE address",
+      "population": 12000
+    },
+    {
+      "name": "Marilog",
+      "type": "barangay",
+      "lat": 7.45,
+      "lng": 125.26,
+      "district": "Marilog",
+      "address": "SAMPLE address",
+      "population": 5000
+    },
+    {
+      "name": "Talomo",
+      "type": "barangay",
+      "lat": 7.05,
+      "lng": 125.58,
+      "district": "Talomo",
+      "address": "SAMPLE address",
+      "population": 22000
+    },
+    {
+      "name": "Toril",
+      "type": "barangay",
+      "lat": 7.018,
+      "lng": 125.497,
+      "district": "Toril",
+      "address": "SAMPLE address",
+      "population": 19000
+    },
+    {
+      "name": "Tugbok",
+      "type": "barangay",
+      "lat": 7.1,
+      "lng": 125.49,
+      "district": "Tugbok",
+      "address": "SAMPLE address",
+      "population": 11000
+    }
+  ],
+  "edges": [
+    {
+      "from": "Poblacion",
+      "to": "Agdao",
+      "minutes": 6,
+      "km": 2.5
+    },
+    {
+      "from": "Poblacion",
+      "to": "Talomo",
+      "minutes": 14,
+      "km": 6.0
+    },
+    {
+      "from": "Poblacion",
+      "to": "Buhangin",
+      "minutes": 14,
+      "km": 6.0
+    },
+    {
+      "from": "Poblacion",
+      "to": "Southern Philippines Medical Center",
+      "minutes": 9,
+      "km": 3.9
+    },
+    {
+      "from": "Poblacion",
+      "to": "Davao Doctors Hospital",
+      "minutes": 3,
+      "km": 1.4
+    },
+    {
+      "from": "Poblacion",
+      "to": "San Pedro Hospital",
+      "minutes": 2,
+      "km": 0.7
+    },
+    {
+      "from": "Poblacion",
+      "to": "Station - Poblacion",
+      "minutes": 2,
+      "km": 0.8
+    },
+    {
+      "from": "Agdao",
+      "to": "Buhangin",
+      "minutes": 10,
+      "km": 4.1
+    },
+    {
+      "from": "Agdao",
+      "to": "San Pedro Hospital",
+      "minutes": 5,
+      "km": 1.9
+    },
+    {
+      "from": "Agdao",
+      "to": "Station - Poblacion",
+      "minutes": 4,
+      "km": 1.8
+    },
+    {
+      "from": "Buhangin",
+      "to": "Davao Medical School Foundation Hospital",
+      "minutes": 6,
+      "km": 2.6
+    },
+    {
+      "from": "Buhangin",
+      "to": "Station - Buhangin",
+      "minutes": 2,
+      "km": 0.9
+    },
+    {
+      "from": "Buhangin",
+      "to": "Bunawan",
+      "minutes": 25,
+      "km": 19.1
+    },
+    {
+      "from": "Buhangin",
+      "to": "Paquibato",
+      "minutes": 48,
+      "km": 36.1
+    },
+    {
+      "from": "Buhangin",
+      "to": "Tugbok",
+      "minutes": 25,
+      "km": 18.4
+    },
+    {
+      "from": "Bunawan",
+      "to": "Station - Bunawan",
+      "minutes": 2,
+      "km": 0.7
+    },
+    {
+      "from": "Bunawan",
+      "to": "Paquibato",
+      "minutes": 34,
+      "km": 25.8
+    },
+    {
+      "from": "Paquibato",
+      "to": "Calinan",
+      "minutes": 27,
+      "km": 20.4
+    },
+    {
+      "from": "Paquibato",
+      "to": "Marilog",
+      "minutes": 53,
+      "km": 39.4
+    },
+    {
+      "from": "Talomo",
+      "to": "Brokenshire Medical Center",
+      "minutes": 13,
+      "km": 5.5
+    },
+    {
+      "from": "Talomo",
+      "to": "Toril",
+      "minutes": 18,
+      "km": 13.3
+    },
+    {
+      "from": "Talomo",
+      "to": "Tugbok",
+      "minutes": 21,
+      "km": 15.4
+    },
+    {
+      "from": "Talomo",
+      "to": "Southern Philippines Medical Center",
+      "minutes": 13,
+      "km": 9.4
+    },
+    {
+      "from": "Talomo",
+      "to": "Davao Doctors Hospital",
+      "minutes": 11,
+      "km": 4.7
+    },
+    {
+      "from": "Toril",
+      "to": "Station - Toril",
+      "minutes": 2,
+      "km": 0.7
+    },
+    {
+      "from": "Toril",
+      "to": "Hospital (Toril area)",
+      "minutes": 2,
+      "km": 0.5
+    },
+    {
+      "from": "Toril",
+      "to": "Baguio",
+      "minutes": 35,
+      "km": 26.2
+    },
+    {
+      "from": "Tugbok",
+      "to": "Calinan",
+      "minutes": 19,
+      "km": 14.5
+    },
+    {
+      "from": "Tugbok",
+      "to": "Baguio",
+      "minutes": 21,
+      "km": 15.9
+    },
+    {
+      "from": "Tugbok",
+      "to": "Brokenshire Medical Center",
+      "minutes": 22,
+      "km": 16.3
+    },
+    {
+      "from": "Baguio",
+      "to": "Calinan",
+      "minutes": 17,
+      "km": 7.0
+    },
+    {
+      "from": "Calinan",
+      "to": "Station - Calinan",
+      "minutes": 2,
+      "km": 0.9
+    },
+    {
+      "from": "Calinan",
+      "to": "Marilog",
+      "minutes": 65,
+      "km": 48.6
+    },
+    {
+      "from": "Southern Philippines Medical Center",
+      "to": "Davao Doctors Hospital",
+      "minutes": 12,
+      "km": 4.9
+    },
+    {
+      "from": "Davao Medical School Foundation Hospital",
+      "to": "Station - Buhangin",
+      "minutes": 6,
+      "km": 2.6
+    },
+    {
+      "from": "Brokenshire Medical Center",
+      "to": "Station - Toril",
+      "minutes": 25,
+      "km": 18.6
+    }
+  ]
+}
