@@ -10,7 +10,7 @@ async function request(path) {
   try {
     response = await fetch(path)
   } catch {
-    throw new Error('Cannot reach the backend. Is it running on port 8000?')
+    throw new Error("Can't reach the backend on port 8000. Start it with uvicorn, then reload this page.")
   }
   let body = null
   try {

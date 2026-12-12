@@ -1,29 +1,38 @@
 /* Group members: <MEMBERS> */
 // Dispatch mode: an incident at a barangay with a severity → nearest
 // station (leg 1, red) and nearest qualifying hospital (leg 2, blue).
-// The ambulance marker drives leg 1, then leg 2.
+// The ambulance marker drives leg 1, then leg 2, and the trip strip in the
+// panel fills in step with it.
 
 import { useEffect, useRef, useState } from 'react'
 import { getDispatch } from '../api.js'
 import { animate, partialPath } from '../animate.js'
 import { EMPTY_HIGHLIGHT, LEG1_COLOR, LEG2_COLOR } from '../theme.js'
 import NodeSelect from './NodeSelect.jsx'
+import LevelBars from './LevelBars.jsx'
+import TripStrip from './TripStrip.jsx'
 
+// level = the lowest hospital level that qualifies.
 const SEVERITIES = [
-  { id: 'minor', label: 'Minor', note: 'any hospital' },
-  { id: 'serious', label: 'Serious', note: 'level 2 or 3' },
-  { id: 'critical', label: 'Critical', note: 'level 3 only' },
+  { id: 'minor', label: 'Minor', level: 1, note: 'Any hospital', hospitalNote: 'Nearest hospital' },
+  { id: 'serious', label: 'Serious', level: 2, note: 'Level 2 or 3', hospitalNote: 'Nearest level 2 or 3 hospital' },
+  { id: 'critical', label: 'Critical', level: 3, note: 'Level 3 only', hospitalNote: 'Nearest level 3 hospital' },
 ]
 
 // Animation length grows with the leg's minutes, within limits.
 const legDuration = (minutes) => Math.min(4000, Math.max(1200, minutes * 80))
 
+// The places between a leg's two ends.
+const via = (path) => path.slice(1, -1)
+
 export default function DispatchPanel({ graph, positions, setHighlight }) {
   const [incident, setIncident] = useState('')
   const [severity, setSeverity] = useState('serious')
-  const [result, setResult] = useState(null)
+  const [result, setResult] = useState(null) // { dispatch, severity } as sent
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
   const [phase, setPhase] = useState('') // '', 'leg1', 'leg2', 'arrived'
+  const [fill, setFill] = useState({ leg1: 0, leg2: 0 })
   const animation = useRef(null)
 
   useEffect(() => () => animation.current?.cancel(), [])
@@ -31,23 +40,32 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
   // --- Animation: leg 1, then leg 2 ---
 
   async function play(dispatch) {
+    animation.current?.cancel()
     const leg1 = dispatch.leg1.path.map((name) => positions[name])
     const leg2 = dispatch.leg2.path.map((name) => positions[name])
-    const rings = [dispatch.leg1.path[dispatch.leg1.path.length - 1]]
+    const incidentName = dispatch.leg1.path[dispatch.leg1.path.length - 1]
+    const shared = { rings: [incidentName], labels: [dispatch.station, incidentName, dispatch.hospital] }
     const leg1Line = (coords) => ({ id: 'leg1', coords, color: LEG1_COLOR })
     const leg2Line = (coords) => ({ id: 'leg2', coords, color: LEG2_COLOR })
 
     setPhase('leg1')
+    setFill({ leg1: 0, leg2: 0 })
     animation.current = animate(legDuration(dispatch.leg1.minutes), (t) => {
       const part = partialPath(leg1, t)
-      setHighlight({ lines: [leg1Line(part.coords)], marker: part.tip, rings })
+      setFill({ leg1: t, leg2: 0 })
+      setHighlight({ ...shared, lines: [leg1Line(part.coords)], marker: { position: part.tip, heading: part.heading } })
     })
     await animation.current.promise
 
     setPhase('leg2')
     animation.current = animate(legDuration(dispatch.leg2.minutes), (t) => {
       const part = partialPath(leg2, t)
-      setHighlight({ lines: [leg1Line(leg1), leg2Line(part.coords)], marker: part.tip, rings })
+      setFill({ leg1: 1, leg2: t })
+      setHighlight({
+        ...shared,
+        lines: [leg1Line(leg1), leg2Line(part.coords)],
+        marker: { position: part.tip, heading: part.heading },
+      })
     })
     await animation.current.promise
     setPhase('arrived')
@@ -59,64 +77,102 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
     setResult(null)
     setPhase('')
     setHighlight(EMPTY_HIGHLIGHT)
+    setLoading(true)
     try {
       const dispatch = await getDispatch(incident, severity)
-      setResult(dispatch)
+      setResult({ dispatch, severity: SEVERITIES.find((s) => s.id === severity) })
       play(dispatch)
     } catch (e) {
       setError(e.message)
+    } finally {
+      setLoading(false)
     }
   }
+
+  // --- Result as a trip strip ---
+
+  let trip = null
+  if (result) {
+    const { dispatch, severity: sev } = result
+    const incidentName = dispatch.leg1.path[dispatch.leg1.path.length - 1]
+    trip = (
+      <TripStrip
+        stops={[
+          { name: dispatch.station, type: 'station', note: 'Nearest ambulance station' },
+          { name: incidentName, type: 'barangay', incident: true, note: `Incident, ${sev.label.toLowerCase()}` },
+          {
+            name: dispatch.hospital,
+            type: 'hospital',
+            note: (
+              <>
+                {sev.hospitalNote}, <LevelBars level={dispatch.hospital_level} /> level {dispatch.hospital_level}
+              </>
+            ),
+          },
+        ]}
+        segments={[
+          { color: LEG1_COLOR, label: 'Leg 1', minutes: dispatch.leg1.minutes, via: via(dispatch.leg1.path), fill: fill.leg1 },
+          { color: LEG2_COLOR, label: 'Leg 2', minutes: dispatch.leg2.minutes, via: via(dispatch.leg2.path), fill: fill.leg2 },
+        ]}
+        total={{ label: 'Estimated arrival at hospital', minutes: dispatch.eta_minutes }}
+      />
+    )
+  }
+
+  const status = result && {
+    leg1: `Ambulance heading to ${result.dispatch.leg1.path.at(-1)}`,
+    leg2: `Patient on board, heading to ${result.dispatch.hospital}`,
+    arrived: `Arrived at ${result.dispatch.hospital}`,
+  }[phase]
 
   return (
     <div className="panel">
       <h2>Dispatch an ambulance</h2>
-      <label>Incident barangay</label>
-      <NodeSelect nodes={graph.nodes} types={['barangay']} value={incident} onChange={setIncident} placeholder="Where is the emergency?" />
 
-      <label>Severity</label>
-      <div className="severity-buttons">
-        {SEVERITIES.map((s) => (
-          <button key={s.id} className={`sev sev-${s.id}${severity === s.id ? ' active' : ''}`} onClick={() => setSeverity(s.id)}>
-            {s.label}
-            <small>{s.note}</small>
-          </button>
-        ))}
+      <div className="field">
+        <label htmlFor="dispatch-incident">Incident barangay</label>
+        <NodeSelect
+          id="dispatch-incident"
+          nodes={graph.nodes}
+          types={['barangay']}
+          value={incident}
+          onChange={setIncident}
+          placeholder="Where is the emergency?"
+        />
       </div>
-      <button className="primary danger" disabled={!incident} onClick={sendAmbulance}>Dispatch</button>
 
-      {error && <div className="error">{error}</div>}
-
-      {result && (
-        <div className="result">
-          <div className="status-line">
-            {phase === 'leg1' && 'En route to incident…'}
-            {phase === 'leg2' && 'Patient on board, heading to hospital…'}
-            {phase === 'arrived' && 'Arrived at hospital.'}
-          </div>
-          <div className="pick">
-            <span className="pick-label">Station</span>
-            <span>{result.station}</span>
-          </div>
-          <div className="pick">
-            <span className="pick-label">Hospital</span>
-            <span>{result.hospital} <span className="badge">Level {result.hospital_level}</span></span>
-          </div>
-          <ol className="legs">
-            <li style={{ borderColor: LEG1_COLOR }}>
-              <span><strong>Leg 1</strong> {result.leg1.path.join(' → ')}</span>
-              <span className="mono">{result.leg1.minutes} min</span>
-            </li>
-            <li style={{ borderColor: LEG2_COLOR }}>
-              <span><strong>Leg 2</strong> {result.leg2.path.join(' → ')}</span>
-              <span className="mono">{result.leg2.minutes} min</span>
-            </li>
-          </ol>
-          <div className="eta">
-            ETA <span className="big-number">{result.eta_minutes} <small>min</small></span>
-          </div>
-          {phase === 'arrived' && <button onClick={() => play(result)}>Replay</button>}
+      <fieldset className="field severity">
+        <legend>Severity</legend>
+        <div className="severity-options">
+          {SEVERITIES.map((s) => (
+            <label key={s.id} className="severity-option">
+              <input
+                type="radio"
+                name="severity"
+                value={s.id}
+                checked={severity === s.id}
+                onChange={() => setSeverity(s.id)}
+              />
+              <span className="severity-box">
+                <span className="severity-name">{s.label}</span>
+                <LevelBars level={s.level} />
+                <span className="severity-note">{s.note}</span>
+              </span>
+            </label>
+          ))}
         </div>
+      </fieldset>
+
+      <button className="button-dispatch" disabled={!incident || loading} onClick={sendAmbulance}>
+        {loading ? 'Finding the nearest ambulance…' : 'Dispatch ambulance'}
+      </button>
+
+      {error && <p className="error" role="alert">{error}</p>}
+
+      <p className="status" aria-live="polite">{status}</p>
+      {trip}
+      {phase === 'arrived' && (
+        <button className="button-quiet" onClick={() => play(result.dispatch)}>Replay drive</button>
       )}
     </div>
   )

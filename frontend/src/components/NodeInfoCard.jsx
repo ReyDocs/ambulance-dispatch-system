@@ -1,24 +1,102 @@
 /* Group members: <MEMBERS> */
-// Lookup card: search a place by name (case-insensitive) and show its record
-// from the backend's own hash table, with its bucket and chain position.
+// Lookup result: a place's record from the backend's own hash table, plus a
+// picture of where the table keeps it: every bucket as a column with one
+// square per stored place, and this place's bucket chain spelled out.
+// The bucket of every place comes from the backend (one lookup per place);
+// the frontend never hashes anything itself.
 
 import { useEffect, useState } from 'react'
 import { getNode } from '../api.js'
-import { TYPE_COLORS } from '../theme.js'
+import { TABLE_SIZE, TYPE_LABELS } from '../theme.js'
+import PlaceIcon from './PlaceIcon.jsx'
+import LevelBars from './LevelBars.jsx'
 
-const FIELD_LABELS = {
-  district: 'District',
-  address: 'Address',
-  level: 'Hospital level',
-  beds: 'Beds',
-  ambulances: 'Ambulances',
-  population: 'Population',
-  lat: 'Latitude',
-  lng: 'Longitude',
+const FIELDS = [
+  ['district', 'District'],
+  ['address', 'Address'],
+  ['level', 'Hospital level'],
+  ['beds', 'Beds'],
+  ['ambulances', 'Ambulances'],
+  ['population', 'Population'],
+]
+
+// --- Every place's bucket, fetched once per network ---
+
+const bucketCache = new WeakMap()
+
+function loadBuckets(graph) {
+  if (!bucketCache.has(graph)) {
+    const promise = Promise.all(graph.nodes.map((n) => getNode(n.name))).then((results) => {
+      const buckets = Array.from({ length: TABLE_SIZE }, () => [])
+      for (const r of results) buckets[r.bucket][r.chain_position] = r.record.name
+      return buckets
+    })
+    promise.catch(() => bucketCache.delete(graph)) // let a later visit retry
+    bucketCache.set(graph, promise)
+  }
+  return bucketCache.get(graph)
 }
 
-export default function NodeInfoCard({ graph, name, onSearch }) {
-  const [query, setQuery] = useState('')
+function HashPicture({ graph, name, bucket, position }) {
+  const [buckets, setBuckets] = useState(null)
+
+  useEffect(() => {
+    let current = true
+    loadBuckets(graph).then((b) => current && setBuckets(b)).catch(() => {})
+    return () => {
+      current = false
+    }
+  }, [graph])
+
+  const chain = buckets?.[bucket] ?? []
+  return (
+    <div className="hash">
+      <h3>Where the hash table keeps it</h3>
+      <p>
+        Bucket <strong>{bucket}</strong> of {TABLE_SIZE}, position <strong>{position}</strong> in that bucket’s chain
+        (the first place in a chain is position 0).
+      </p>
+
+      {buckets && (
+        <>
+          <div
+            className="buckets"
+            role="img"
+            aria-label={`All ${TABLE_SIZE} buckets, one square per stored place. Bucket ${bucket} holds ${chain.length}.`}
+          >
+            {buckets.map((entries, i) => (
+              <div key={i} className={`bucket${i === bucket ? ' is-current' : ''}`}>
+                {entries.map((entry) => (
+                  <span key={entry} className={entry === name ? 'is-place' : ''} />
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="bucket-axis" aria-hidden="true">
+            <span>0</span>
+            <span>{Math.floor((TABLE_SIZE - 1) / 2)}</span>
+            <span>{TABLE_SIZE - 1}</span>
+          </div>
+
+          <h4>Chain in bucket {bucket}</h4>
+          <ol className="chain">
+            {chain.map((entry, i) => (
+              <li key={entry} className={entry === name ? 'is-place' : ''}>
+                <span className="chain-position">{i}</span>
+                {entry}
+              </li>
+            ))}
+          </ol>
+          {chain.length === 1 && <p className="hint">No other place shares this bucket.</p>}
+        </>
+      )}
+    </div>
+  )
+}
+
+// --- Card ---
+
+export default function NodeInfoCard({ graph, name }) {
   const [lookup, setLookup] = useState(null)
   const [error, setError] = useState('')
 
@@ -26,7 +104,6 @@ export default function NodeInfoCard({ graph, name, onSearch }) {
   useEffect(() => {
     if (!name) return
     let current = true
-    setQuery(name)
     setError('')
     getNode(name)
       .then((result) => current && setLookup(result))
@@ -40,49 +117,37 @@ export default function NodeInfoCard({ graph, name, onSearch }) {
     }
   }, [name])
 
-  function submit(e) {
-    e.preventDefault()
-    if (query.trim()) onSearch(query.trim())
+  if (!name) return null
+  if (error) {
+    const message = error.charAt(0).toUpperCase() + error.slice(1)
+    return <p className="error" role="alert">{message}. Check the spelling, or pick a place from the list.</p>
   }
+  if (!lookup) return <p className="hint">Looking up {name}…</p>
 
-  const record = lookup?.record
-  const fields = record ? Object.keys(record).filter((k) => k !== 'name' && k !== 'type') : []
-
+  const record = lookup.record
   return (
-    <section className="card lookup">
-      <h2>Lookup</h2>
-      <form onSubmit={submit} className="search">
-        <input list="node-names" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a place or click the map…" />
-        <datalist id="node-names">
-          {graph?.nodes.map((n) => <option key={n.name} value={n.name} />)}
-        </datalist>
-        <button type="submit">Find</button>
-      </form>
-
-      {error && <div className="error">Not found: {error}</div>}
-
-      {record && (
-        <div className="record">
-          <div className="record-title">
-            <span className="dot" style={{ background: TYPE_COLORS[record.type] }} />
-            <strong>{record.name}</strong>
-            <span className="badge">{record.type}</span>
-          </div>
-          <table>
-            <tbody>
-              {fields.map((key) => (
-                <tr key={key}>
-                  <th>{FIELD_LABELS[key] || key}</th>
-                  <td>{typeof record[key] === 'number' ? record[key].toLocaleString() : String(record[key])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="hash-info mono">
-            bucket {lookup.bucket}, position {lookup.chain_position} in chain
-          </div>
+    <article className="record" aria-live="polite">
+      <header className="record-title">
+        <PlaceIcon type={record.type} size={24} />
+        <div>
+          <h3>{record.name}</h3>
+          <span className="record-type">{TYPE_LABELS[record.type]}</span>
         </div>
-      )}
-    </section>
+      </header>
+
+      <dl className="record-fields">
+        {FIELDS.filter(([key]) => record[key] !== undefined).map(([key, label]) => (
+          <div key={key}>
+            <dt>{label}</dt>
+            <dd>
+              {key === 'level' && <LevelBars level={record.level} />}
+              {typeof record[key] === 'number' ? record[key].toLocaleString() : String(record[key])}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <HashPicture graph={graph} name={record.name} bucket={lookup.bucket} position={lookup.chain_position} />
+    </article>
   )
 }
