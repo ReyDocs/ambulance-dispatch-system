@@ -117,6 +117,7 @@ export default function App() {
       <aside className="side-panel" ref={panelRef}>
         <header className="brand">
           <h1>Davao City Ambulance Dispatch</h1>
+          <a className="brand-link" href="#/graph">View the graph in 3D</a>
         </header>
 
         <nav className="tabs" role="tablist" aria-label="Modes" onKeyDown={onTabKey}>

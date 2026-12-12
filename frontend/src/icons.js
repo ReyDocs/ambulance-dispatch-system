@@ -22,12 +22,12 @@ const SHAPES = {
 }
 
 export function placeIconSvg(type, size) {
-  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false">${SHAPES[type]}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false">${SHAPES[type]}</svg>`
 }
 
 // Points up; the map rotates it to the driving direction.
 export const AMBULANCE_SVG =
-  '<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">' +
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">' +
   `<circle cx="16" cy="16" r="14" fill="${COLORS.asphalt}" stroke="${COLORS.paper}" stroke-width="2.5"/>` +
   `<path d="M16 6.5 23 24 16 20 9 24z" fill="${COLORS.red}" stroke="${COLORS.paper}" stroke-width="1.2" stroke-linejoin="round"/>` +
   '</svg>'
