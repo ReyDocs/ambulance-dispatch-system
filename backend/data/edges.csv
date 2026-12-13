@@ -1,37 +1,34 @@
 from,to,minutes,km
-Poblacion,Agdao,,
-Poblacion,Talomo,,
-Poblacion,Buhangin,,
-Poblacion,Southern Philippines Medical Center,,
-Poblacion,Davao Doctors Hospital,,
-Poblacion,San Pedro Hospital,,
-Poblacion,Station - Poblacion,,
-Agdao,Buhangin,,
-Agdao,San Pedro Hospital,,
-Agdao,Station - Poblacion,,
-Buhangin,Davao Medical School Foundation Hospital,,
-Buhangin,Station - Buhangin,,
-Buhangin,Bunawan,,
-Buhangin,Paquibato,,
-Buhangin,Tugbok,,
-Bunawan,Station - Bunawan,,
-Bunawan,Paquibato,,
-Paquibato,Calinan,,
-Paquibato,Marilog,,
-Talomo,Brokenshire Medical Center,,
-Talomo,Toril,,
-Talomo,Tugbok,,
-Talomo,Southern Philippines Medical Center,,
-Talomo,Davao Doctors Hospital,,
-Toril,Station - Toril,,
-Toril,Hospital (Toril area),,
-Toril,Baguio,,
-Tugbok,Calinan,,
-Tugbok,Baguio,,
-Tugbok,Brokenshire Medical Center,,
-Baguio,Calinan,,
-Calinan,Station - Calinan,,
-Calinan,Marilog,,
-Southern Philippines Medical Center,Davao Doctors Hospital,,
-Davao Medical School Foundation Hospital,Station - Buhangin,,
-Brokenshire Medical Center,Station - Toril,,
+Poblacion,Agdao,30,2.1
+Poblacion,Talomo,15,8.5
+Poblacion,Buhangin,24,13.4
+Poblacion,Southern Philippines Medical Center,8,3.8
+Poblacion,Davao Doctors Hospital,2,1
+Poblacion,San Pedro Hospital,11,0.75
+Poblacion,Cayetano B. Bangoy Sr. Fire Station,8,0.2
+Agdao,Buhangin,20,11.3
+Agdao,San Pedro Hospital,4,1.9
+Agdao,Cayetano B. Bangoy Sr. Fire Station,5,2.9
+Buhangin,Davao Medical School Foundation Hospital,20,11.2
+Buhangin,Cabantian Central Satellite Station,6,2.3
+Buhangin,Bunawan,21,14.3
+Buhangin,Tugbok,47,31.1
+Bunawan,Specialists' Primary Care of Ilang,7,4.8
+Talomo,Brokenshire Medical Center,15,8.5
+Talomo,Toril,11,7
+Talomo,Tugbok,18,13.7
+Talomo,Southern Philippines Medical Center,22,14.1
+Talomo,Davao Doctors Hospital,13,7.6
+Toril,Central 911 Toril Satellite Station (CDRRMO),2,1
+Toril,Malta Medical Center,4,2
+Toril,Baguio,47,33
+Tugbok,Calinan,10,8.3
+Tugbok,Baguio,20,15.2
+Tugbok,Brokenshire Medical Center,32,19.7
+Baguio,Calinan,13,7.3
+Calinan,Central Calinan Satellite Station,2,1
+Southern Philippines Medical Center,Davao Doctors Hospital,10,4.5
+Davao Medical School Foundation Hospital,Cabantian Central Satellite Station,15,9.2
+Brokenshire Medical Center,Central 911 Toril Satellite Station (CDRRMO),26,17.5
+Poblacion,Adventist Hospital Davao,15,7.8
+Buhangin,Adventist Hospital Davao,31,19.4

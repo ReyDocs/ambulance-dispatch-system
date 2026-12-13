@@ -18,7 +18,7 @@ export default function TripStrip({ stops, segments, total }) {
           <Fragment key={`${i}-${stop.name}`}>
             <li className={`trip-stop${stop.incident ? ' is-incident' : ''}`}>
               <span className="trip-rail">
-                <PlaceIcon type={stop.type} size={stop.type === 'barangay' ? 16 : 22} />
+                <PlaceIcon type={stop.type} size={stop.type === 'district' ? 16 : 22} />
               </span>
               <span className="trip-text">
                 <span className="trip-name">{stop.name}</span>

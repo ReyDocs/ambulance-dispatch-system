@@ -5,7 +5,7 @@
 // nodes and roads come straight from the backend's /api/graph.
 //
 // Place tokens match the map's markers: hospitals are blue blocks and
-// stations red discs, each with the map icon on top; barangays are paper
+// stations red discs, each with the map icon on top; districts are paper
 // spheres.
 
 import { useMemo } from 'react'
@@ -20,8 +20,8 @@ const ICON_URLS = {
   station: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(placeIconSvg('station', 256))}`,
 }
 // Labels sit beside their token, on a side that depends on type (as on the
-// map), so a station and the barangay next to it don't print over each other.
-const LABEL_SIDE = { hospital: 'right', station: 'left', barangay: 'top' }
+// map), so a station and the district next to it don't print over each other.
+const LABEL_SIDE = { hospital: 'right', station: 'left', district: 'top' }
 
 // --- Lat/lng → ground plane (x east, z south), centred and scaled ---
 

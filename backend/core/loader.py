@@ -12,7 +12,7 @@ import os
 from .graph import Graph
 from .hash_table import HashTable
 
-NODE_TYPES = ("hospital", "station", "barangay")
+NODE_TYPES = ("hospital", "station", "district")
 MIN_EDGES = 20
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -109,7 +109,7 @@ def _check_coverage(table):
         present.put(node["type"], True)
         if node["type"] == "hospital":
             present.put(f"level {node['level']}", True)
-    for need in ("station", "barangay", "level 1", "level 2", "level 3"):
+    for need in ("station", "district", "level 1", "level 2", "level 3"):
         if need not in present:
             what = f"hospital of {need}" if need.startswith("level") else need
             raise NetworkDataError(f"network needs at least one {what}")

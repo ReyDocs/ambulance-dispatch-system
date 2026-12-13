@@ -38,9 +38,9 @@ const LEGEND_LINES = {
 function Legend({ tab }) {
   return (
     <div className="legend" aria-label="Map key">
-      {['hospital', 'station', 'barangay'].map((type) => (
+      {['hospital', 'station', 'district'].map((type) => (
         <div key={type} className="legend-row">
-          <span className="legend-mark"><PlaceIcon type={type} size={type === 'barangay' ? 12 : 16} /></span>
+          <span className="legend-mark"><PlaceIcon type={type} size={type === 'district' ? 12 : 16} /></span>
           {TYPE_LABELS[type]}
         </div>
       ))}

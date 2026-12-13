@@ -7,7 +7,7 @@
 export const COLORS = {
   asphalt: '#182120', // page and map background
   kerb: '#22302D', // panel surface
-  paper: '#ECE8DF', // text, barangays, main buttons
+  paper: '#ECE8DF', // text, districts, main buttons
   road: '#7A8783', // plain roads on the map
   red: '#F2554A', // stations, leg 1, skipped backbone roads
   blue: '#4C9BFF', // hospitals, leg 2
@@ -18,13 +18,13 @@ export const COLORS = {
 export const TYPE_COLORS = {
   hospital: COLORS.blue,
   station: COLORS.red,
-  barangay: COLORS.paper,
+  district: COLORS.paper,
 }
 
 export const TYPE_LABELS = {
   hospital: 'Hospital',
   station: 'Ambulance station',
-  barangay: 'Barangay',
+  district: 'District',
 }
 
 export const ROUTE_COLOR = COLORS.amber

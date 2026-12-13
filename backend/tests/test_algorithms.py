@@ -83,7 +83,7 @@ def test_kruskal_skips_cycle_and_totals_km():
 
 def dispatch_network():
     nodes = [
-        {"name": "Incident", "type": "barangay"},
+        {"name": "Incident", "type": "district"},
         {"name": "Beta Station", "type": "station"},
         {"name": "Alpha Station", "type": "station"},
         {"name": "Near Clinic", "type": "hospital", "level": 1},
@@ -123,7 +123,7 @@ def test_station_tie_goes_alphabetical_and_leg1_reads_station_first():
     assert result["eta_minutes"] == 5
 
 
-def test_dispatch_rejects_non_barangay_and_bad_severity():
+def test_dispatch_rejects_non_district_and_bad_severity():
     g, table = dispatch_network()
     with pytest.raises(DispatchError):
         dispatch(g, table, "Big Hospital", "minor")

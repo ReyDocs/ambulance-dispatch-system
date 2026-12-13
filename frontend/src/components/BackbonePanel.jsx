@@ -73,7 +73,7 @@ export default function BackbonePanel({ graph, positions, setHighlight }) {
     <div className="panel">
       <h2>Communications backbone</h2>
       <p className="hint">
-        Link every station, hospital and barangay with the least total cable, laid along roads. Roads are checked
+        Link every station, hospital and district with the least total cable, laid along roads. Roads are checked
         shortest first. A road is skipped if both its ends are already linked, because it would close a loop.
       </p>
 

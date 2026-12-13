@@ -61,7 +61,7 @@ def get_route(start: str = Query("", alias="from"), to: str = ""):
 @app.get("/api/dispatch")
 def get_dispatch(incident: str = "", severity: str = ""):
     if not incident or not severity:
-        raise HTTPException(status_code=400, detail="choose an incident barangay and a severity")
+        raise HTTPException(status_code=400, detail="choose an incident district and a severity")
     _require_node(incident, "Incident")
     try:
         return dispatch(graph, table, incident, severity.strip().lower())

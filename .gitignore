@@ -3,3 +3,8 @@ dist/
 .venv/
 __pycache__/
 *.pyc
+
+# Local-only planning files
+.scratch/
+GLOSSARY.md
+docs/adr/

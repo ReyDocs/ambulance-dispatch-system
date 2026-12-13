@@ -51,7 +51,7 @@ export default function GraphPage() {
   const counts = graph && {
     hospital: graph.nodes.filter((n) => n.type === 'hospital').length,
     station: graph.nodes.filter((n) => n.type === 'station').length,
-    barangay: graph.nodes.filter((n) => n.type === 'barangay').length,
+    district: graph.nodes.filter((n) => n.type === 'district').length,
   }
 
   return (
@@ -107,9 +107,9 @@ export default function GraphPage() {
 
       {counts && (
         <div className="legend" aria-label="Key">
-          {['hospital', 'station', 'barangay'].map((type) => (
+          {['hospital', 'station', 'district'].map((type) => (
             <div key={type} className="legend-row">
-              <span className="legend-mark"><PlaceIcon type={type} size={type === 'barangay' ? 12 : 16} /></span>
+              <span className="legend-mark"><PlaceIcon type={type} size={type === 'district' ? 12 : 16} /></span>
               {TYPE_LABELS[type]} ({counts[type]})
             </div>
           ))}

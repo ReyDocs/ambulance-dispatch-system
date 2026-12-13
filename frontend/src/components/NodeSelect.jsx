@@ -8,8 +8,8 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import PlaceIcon from './PlaceIcon.jsx'
 
-const ALL_TYPES = ['barangay', 'hospital', 'station']
-const GROUP_LABELS = { barangay: 'Barangays', hospital: 'Hospitals', station: 'Ambulance stations' }
+const ALL_TYPES = ['district', 'hospital', 'station']
+const GROUP_LABELS = { district: 'Districts', hospital: 'Hospitals', station: 'Ambulance stations' }
 
 export default function NodeSelect({ id, nodes, value, onChange, placeholder, types = ALL_TYPES, onSubmitText }) {
   const listId = useId()
@@ -140,7 +140,7 @@ export default function NodeSelect({ id, nodes, value, onChange, placeholder, ty
                     onMouseEnter={() => setActive(i)}
                     onClick={() => choose(node)}
                   >
-                    <PlaceIcon type={node.type} size={node.type === 'barangay' ? 12 : 16} />
+                    <PlaceIcon type={node.type} size={node.type === 'district' ? 12 : 16} />
                     {node.name}
                   </li>
                 )

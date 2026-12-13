@@ -3,7 +3,7 @@
 // Leaflet's divIcon takes HTML; the React PlaceIcon reuses the same markup.
 //   hospital: blue square with a white H, as on Philippine road signs
 //   station:  red circle with the Star of Life (the EMS symbol)
-//   barangay: small paper-coloured dot
+//   district: small paper-coloured dot
 
 import { COLORS } from './theme.js'
 
@@ -18,7 +18,7 @@ const SHAPES = {
   station:
     `<circle cx="12" cy="12" r="10.5" fill="${COLORS.red}" stroke="${COLORS.asphalt}" stroke-width="1.5"/>` +
     `<g fill="#fff">${STAR_OF_LIFE}</g>`,
-  barangay: `<circle cx="12" cy="12" r="7.5" fill="${COLORS.paper}" stroke="${COLORS.asphalt}" stroke-width="3"/>`,
+  district: `<circle cx="12" cy="12" r="7.5" fill="${COLORS.paper}" stroke="${COLORS.asphalt}" stroke-width="3"/>`,
 }
 
 export function placeIconSvg(type, size) {

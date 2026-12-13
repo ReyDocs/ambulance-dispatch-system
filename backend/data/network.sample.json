@@ -67,8 +67,7 @@
       "lat": 7.076,
       "lng": 125.617,
       "district": "Poblacion",
-      "address": "SAMPLE address",
-      "ambulances": 6
+      "address": "SAMPLE address"
     },
     {
       "name": "Station - Buhangin",
@@ -76,8 +75,7 @@
       "lat": 7.116,
       "lng": 125.618,
       "district": "Buhangin",
-      "address": "SAMPLE address",
-      "ambulances": 4
+      "address": "SAMPLE address"
     },
     {
       "name": "Station - Toril",
@@ -85,8 +83,7 @@
       "lat": 7.015,
       "lng": 125.493,
       "district": "Toril",
-      "address": "SAMPLE address",
-      "ambulances": 3
+      "address": "SAMPLE address"
     },
     {
       "name": "Station - Calinan",
@@ -94,8 +91,7 @@
       "lat": 7.192,
       "lng": 125.458,
       "district": "Calinan",
-      "address": "SAMPLE address",
-      "ambulances": 2
+      "address": "SAMPLE address"
     },
     {
       "name": "Station - Bunawan",
@@ -103,107 +99,79 @@
       "lat": 7.24,
       "lng": 125.646,
       "district": "Bunawan",
-      "address": "SAMPLE address",
-      "ambulances": 2
+      "address": "SAMPLE address"
     },
     {
       "name": "Poblacion",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.0731,
       "lng": 125.6128,
       "district": "Poblacion",
-      "address": "SAMPLE address",
-      "population": 20000
+      "address": "SAMPLE address"
     },
     {
       "name": "Agdao",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.087,
       "lng": 125.622,
       "district": "Agdao",
-      "address": "SAMPLE address",
-      "population": 18000
+      "address": "SAMPLE address"
     },
     {
       "name": "Buhangin",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.113,
       "lng": 125.613,
       "district": "Buhangin",
-      "address": "SAMPLE address",
-      "population": 25000
+      "address": "SAMPLE address"
     },
     {
       "name": "Bunawan",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.237,
       "lng": 125.642,
       "district": "Bunawan",
-      "address": "SAMPLE address",
-      "population": 15000
-    },
-    {
-      "name": "Paquibato",
-      "type": "barangay",
-      "lat": 7.32,
-      "lng": 125.49,
-      "district": "Paquibato",
-      "address": "SAMPLE address",
-      "population": 6000
+      "address": "SAMPLE address"
     },
     {
       "name": "Baguio",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.17,
       "lng": 125.41,
       "district": "Baguio",
-      "address": "SAMPLE address",
-      "population": 7000
+      "address": "SAMPLE address"
     },
     {
       "name": "Calinan",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.189,
       "lng": 125.453,
       "district": "Calinan",
-      "address": "SAMPLE address",
-      "population": 12000
-    },
-    {
-      "name": "Marilog",
-      "type": "barangay",
-      "lat": 7.45,
-      "lng": 125.26,
-      "district": "Marilog",
-      "address": "SAMPLE address",
-      "population": 5000
+      "address": "SAMPLE address"
     },
     {
       "name": "Talomo",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.05,
       "lng": 125.58,
       "district": "Talomo",
-      "address": "SAMPLE address",
-      "population": 22000
+      "address": "SAMPLE address"
     },
     {
       "name": "Toril",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.018,
       "lng": 125.497,
       "district": "Toril",
-      "address": "SAMPLE address",
-      "population": 19000
+      "address": "SAMPLE address"
     },
     {
       "name": "Tugbok",
-      "type": "barangay",
+      "type": "district",
       "lat": 7.1,
       "lng": 125.49,
       "district": "Tugbok",
-      "address": "SAMPLE address",
-      "population": 11000
+      "address": "SAMPLE address"
     }
   ],
   "edges": [
@@ -287,12 +255,6 @@
     },
     {
       "from": "Buhangin",
-      "to": "Paquibato",
-      "minutes": 48,
-      "km": 36.1
-    },
-    {
-      "from": "Buhangin",
       "to": "Tugbok",
       "minutes": 25,
       "km": 18.4
@@ -302,24 +264,6 @@
       "to": "Station - Bunawan",
       "minutes": 2,
       "km": 0.7
-    },
-    {
-      "from": "Bunawan",
-      "to": "Paquibato",
-      "minutes": 34,
-      "km": 25.8
-    },
-    {
-      "from": "Paquibato",
-      "to": "Calinan",
-      "minutes": 27,
-      "km": 20.4
-    },
-    {
-      "from": "Paquibato",
-      "to": "Marilog",
-      "minutes": 53,
-      "km": 39.4
     },
     {
       "from": "Talomo",
@@ -398,12 +342,6 @@
       "to": "Station - Calinan",
       "minutes": 2,
       "km": 0.9
-    },
-    {
-      "from": "Calinan",
-      "to": "Marilog",
-      "minutes": 65,
-      "km": 48.6
     },
     {
       "from": "Southern Philippines Medical Center",

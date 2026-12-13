@@ -16,8 +16,6 @@ const FIELDS = [
   ['address', 'Address'],
   ['level', 'Hospital level'],
   ['beds', 'Beds'],
-  ['ambulances', 'Ambulances'],
-  ['population', 'Population'],
 ]
 
 // --- Every place's bucket, fetched once per network ---

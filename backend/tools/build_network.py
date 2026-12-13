@@ -40,7 +40,7 @@ OFF_PEAK_WEEKDAY = 1  # Monday = 0, Tuesday = 1
 OFF_PEAK_HOUR = 10
 MANILA = ZoneInfo("Asia/Manila")
 
-NODE_TYPES = {"hospital", "station", "barangay"}
+NODE_TYPES = {"hospital", "station", "district"}
 MIN_EDGES = 20
 
 
@@ -71,10 +71,6 @@ def read_nodes():
             if node_type == "hospital":
                 node["beds"] = to_int(row["beds"], name, "beds")
                 node["level"] = to_int(row["level"], name, "level")
-            elif node_type == "station":
-                node["ambulances"] = to_int(row["ambulances"], name, "ambulances")
-            elif node_type == "barangay":
-                node["population"] = to_int(row["population"], name, "population")
             nodes.append(node)
     return nodes
 
@@ -193,7 +189,7 @@ def validate(nodes, edges):
     for level in (1, 2, 3):
         if level not in levels:
             fail(f"No level {level} hospital: every severity needs somewhere to go")
-    for node_type in ("station", "barangay"):
+    for node_type in ("station", "district"):
         if not any(n["type"] == node_type for n in nodes):
             fail(f"Network needs at least one {node_type}")
 

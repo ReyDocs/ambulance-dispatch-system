@@ -1,4 +1,386 @@
 {
-  "nodes": [],
-  "edges": []
+  "nodes": [
+    {
+      "name": "Southern Philippines Medical Center",
+      "type": "hospital",
+      "lat": 7.098468519440974,
+      "lng": 125.61981007791292,
+      "district": "Poblacion",
+      "address": "Southern Philippines Medical Center J.P. Laurel Ave Bajada Davao City",
+      "beds": 1500,
+      "level": 3
+    },
+    {
+      "name": "Davao Doctors Hospital",
+      "type": "hospital",
+      "lat": 7.070497445053819,
+      "lng": 125.60463116928386,
+      "district": "Poblacion",
+      "address": "118 E. Quirino Avenue Davao City Davao del Sur",
+      "beds": 250,
+      "level": 3
+    },
+    {
+      "name": "Brokenshire Medical Center",
+      "type": "hospital",
+      "lat": 7.074414062801103,
+      "lng": 125.59820150794191,
+      "district": "Talomo",
+      "address": "Madapo Brokenshire Dr Barangay 8-A Poblacion District Davao City",
+      "beds": 200,
+      "level": 3
+    },
+    {
+      "name": "San Pedro Hospital",
+      "type": "hospital",
+      "lat": 7.078856494143669,
+      "lng": 125.61467877115676,
+      "district": "Poblacion",
+      "address": "Guzman St Poblacion District Davao City",
+      "beds": 250,
+      "level": 3
+    },
+    {
+      "name": "Davao Medical School Foundation Hospital",
+      "type": "hospital",
+      "lat": 7.085388370174184,
+      "lng": 125.60704887241926,
+      "district": "Poblacion",
+      "address": "Medical School Dr Poblacion District Davao City",
+      "beds": 100,
+      "level": 3
+    },
+    {
+      "name": "Malta Medical Center",
+      "type": "hospital",
+      "lat": 7.024442645856961,
+      "lng": 125.5016782329551,
+      "district": "Toril",
+      "address": "Kilometer 14 McArthur Highway Toril Davao City",
+      "beds": 48,
+      "level": 1
+    },
+    {
+      "name": "Adventist Hospital Davao",
+      "type": "hospital",
+      "lat": 7.060067033337027,
+      "lng": 125.55484853638735,
+      "district": "Talomo",
+      "address": "Kilometer 7 Gen. Douglas MacArthur Hwy Bangkal Davao City",
+      "beds": 75,
+      "level": 2
+    },
+    {
+      "name": "Cayetano B. Bangoy Sr. Fire Station",
+      "type": "station",
+      "lat": 7.073742981831496,
+      "lng": 125.61066981850526,
+      "district": "Poblacion",
+      "address": "C. Bangoy St Poblacion District Davao City"
+    },
+    {
+      "name": "Cabantian Central Satellite Station",
+      "type": "station",
+      "lat": 7.143911087505461,
+      "lng": 125.59944181911125,
+      "district": "Buhangin",
+      "address": "4HVX+5QP Buhangin Davao City"
+    },
+    {
+      "name": "Central 911 Toril Satellite Station (CDRRMO)",
+      "type": "station",
+      "lat": 7.019,
+      "lng": 125.4991,
+      "district": "Toril",
+      "address": "Rasay Street Toril Davao City"
+    },
+    {
+      "name": "Central Calinan Satellite Station",
+      "type": "station",
+      "lat": 7.18928,
+      "lng": 125.45208,
+      "district": "Calinan",
+      "address": "Malanos St. Poblacion Calinan District Davao City"
+    },
+    {
+      "name": "Specialists' Primary Care of Ilang",
+      "type": "station",
+      "lat": 7.187248389011368,
+      "lng": 125.650046040453,
+      "district": "Bunawan",
+      "address": "KM 17 PUROK 19 BRGY. ILANG Bunawan Davao City"
+    },
+    {
+      "name": "Poblacion",
+      "type": "district",
+      "lat": 7.074,
+      "lng": 125.601,
+      "district": "Poblacion",
+      "address": "Poblacion Davao City"
+    },
+    {
+      "name": "Agdao",
+      "type": "district",
+      "lat": 7.0837,
+      "lng": 125.6242,
+      "district": "Agdao",
+      "address": "Agdao Davao City"
+    },
+    {
+      "name": "Buhangin",
+      "type": "district",
+      "lat": 7.1094,
+      "lng": 125.6154,
+      "district": "Buhangin",
+      "address": "Buhangin Davao City"
+    },
+    {
+      "name": "Bunawan",
+      "type": "district",
+      "lat": 7.2361,
+      "lng": 125.6425,
+      "district": "Bunawan",
+      "address": "Bunawan Davao City"
+    },
+    {
+      "name": "Baguio",
+      "type": "district",
+      "lat": 7.173,
+      "lng": 125.4012,
+      "district": "Baguio",
+      "address": "Baguio District Davao City"
+    },
+    {
+      "name": "Calinan",
+      "type": "district",
+      "lat": 7.1844,
+      "lng": 125.4565,
+      "district": "Calinan",
+      "address": "Calinan Davao City"
+    },
+    {
+      "name": "Talomo",
+      "type": "district",
+      "lat": 7.075,
+      "lng": 125.547,
+      "district": "Talomo",
+      "address": "Talomo Davao City"
+    },
+    {
+      "name": "Toril",
+      "type": "district",
+      "lat": 7.015,
+      "lng": 125.498,
+      "district": "Toril",
+      "address": "Toril Davao City"
+    },
+    {
+      "name": "Tugbok",
+      "type": "district",
+      "lat": 7.13204,
+      "lng": 125.4853,
+      "district": "Tugbok",
+      "address": "Tugbok Davao City"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Poblacion",
+      "to": "Agdao",
+      "minutes": 6,
+      "km": 2.6
+    },
+    {
+      "from": "Poblacion",
+      "to": "Talomo",
+      "minutes": 15,
+      "km": 8.5
+    },
+    {
+      "from": "Poblacion",
+      "to": "Buhangin",
+      "minutes": 24,
+      "km": 13.4
+    },
+    {
+      "from": "Poblacion",
+      "to": "Southern Philippines Medical Center",
+      "minutes": 8,
+      "km": 3.8
+    },
+    {
+      "from": "Poblacion",
+      "to": "Davao Doctors Hospital",
+      "minutes": 2,
+      "km": 1.0
+    },
+    {
+      "from": "Poblacion",
+      "to": "San Pedro Hospital",
+      "minutes": 11,
+      "km": 0.75
+    },
+    {
+      "from": "Poblacion",
+      "to": "Cayetano B. Bangoy Sr. Fire Station",
+      "minutes": 8,
+      "km": 0.2
+    },
+    {
+      "from": "Agdao",
+      "to": "Buhangin",
+      "minutes": 20,
+      "km": 11.3
+    },
+    {
+      "from": "Agdao",
+      "to": "San Pedro Hospital",
+      "minutes": 4,
+      "km": 1.9
+    },
+    {
+      "from": "Agdao",
+      "to": "Cayetano B. Bangoy Sr. Fire Station",
+      "minutes": 5,
+      "km": 2.9
+    },
+    {
+      "from": "Buhangin",
+      "to": "Davao Medical School Foundation Hospital",
+      "minutes": 20,
+      "km": 11.2
+    },
+    {
+      "from": "Buhangin",
+      "to": "Cabantian Central Satellite Station",
+      "minutes": 6,
+      "km": 2.3
+    },
+    {
+      "from": "Buhangin",
+      "to": "Bunawan",
+      "minutes": 21,
+      "km": 14.3
+    },
+    {
+      "from": "Buhangin",
+      "to": "Tugbok",
+      "minutes": 47,
+      "km": 31.1
+    },
+    {
+      "from": "Bunawan",
+      "to": "Specialists' Primary Care of Ilang",
+      "minutes": 7,
+      "km": 4.8
+    },
+    {
+      "from": "Talomo",
+      "to": "Brokenshire Medical Center",
+      "minutes": 15,
+      "km": 8.5
+    },
+    {
+      "from": "Talomo",
+      "to": "Toril",
+      "minutes": 11,
+      "km": 7.0
+    },
+    {
+      "from": "Talomo",
+      "to": "Tugbok",
+      "minutes": 18,
+      "km": 13.7
+    },
+    {
+      "from": "Talomo",
+      "to": "Southern Philippines Medical Center",
+      "minutes": 22,
+      "km": 14.1
+    },
+    {
+      "from": "Talomo",
+      "to": "Davao Doctors Hospital",
+      "minutes": 13,
+      "km": 7.6
+    },
+    {
+      "from": "Toril",
+      "to": "Central 911 Toril Satellite Station (CDRRMO)",
+      "minutes": 2,
+      "km": 1.0
+    },
+    {
+      "from": "Toril",
+      "to": "Malta Medical Center",
+      "minutes": 4,
+      "km": 2.0
+    },
+    {
+      "from": "Toril",
+      "to": "Baguio",
+      "minutes": 47,
+      "km": 33.0
+    },
+    {
+      "from": "Tugbok",
+      "to": "Calinan",
+      "minutes": 10,
+      "km": 8.3
+    },
+    {
+      "from": "Tugbok",
+      "to": "Baguio",
+      "minutes": 20,
+      "km": 15.2
+    },
+    {
+      "from": "Tugbok",
+      "to": "Brokenshire Medical Center",
+      "minutes": 32,
+      "km": 19.7
+    },
+    {
+      "from": "Baguio",
+      "to": "Calinan",
+      "minutes": 13,
+      "km": 7.3
+    },
+    {
+      "from": "Calinan",
+      "to": "Central Calinan Satellite Station",
+      "minutes": 2,
+      "km": 1.0
+    },
+    {
+      "from": "Southern Philippines Medical Center",
+      "to": "Davao Doctors Hospital",
+      "minutes": 10,
+      "km": 4.5
+    },
+    {
+      "from": "Davao Medical School Foundation Hospital",
+      "to": "Cabantian Central Satellite Station",
+      "minutes": 15,
+      "km": 9.2
+    },
+    {
+      "from": "Brokenshire Medical Center",
+      "to": "Central 911 Toril Satellite Station (CDRRMO)",
+      "minutes": 26,
+      "km": 17.5
+    },
+    {
+      "from": "Poblacion",
+      "to": "Adventist Hospital Davao",
+      "minutes": 15,
+      "km": 7.8
+    },
+    {
+      "from": "Buhangin",
+      "to": "Adventist Hospital Davao",
+      "minutes": 31,
+      "km": 19.4
+    }
+  ]
 }

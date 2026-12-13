@@ -1,5 +1,5 @@
 /* Group members: <MEMBERS> */
-// Dispatch mode: an incident at a barangay with a severity → nearest
+// Dispatch mode: an incident at a district with a severity → nearest
 // station (leg 1, red) and nearest qualifying hospital (leg 2, blue).
 // The ambulance marker drives leg 1, then leg 2, and the trip strip in the
 // panel fills in step with it.
@@ -99,7 +99,7 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
       <TripStrip
         stops={[
           { name: dispatch.station, type: 'station', note: 'Nearest ambulance station' },
-          { name: incidentName, type: 'barangay', incident: true, note: `Incident, ${sev.label.toLowerCase()}` },
+          { name: incidentName, type: 'district', incident: true, note: `Incident, ${sev.label.toLowerCase()}` },
           {
             name: dispatch.hospital,
             type: 'hospital',
@@ -130,11 +130,11 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
       <h2>Dispatch an ambulance</h2>
 
       <div className="field">
-        <label htmlFor="dispatch-incident">Incident barangay</label>
+        <label htmlFor="dispatch-incident">Incident district</label>
         <NodeSelect
           id="dispatch-incident"
           nodes={graph.nodes}
-          types={['barangay']}
+          types={['district']}
           value={incident}
           onChange={setIncident}
           placeholder="Where is the emergency?"

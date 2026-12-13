@@ -14,7 +14,7 @@ export default function OverviewPanel({ graph, lookupName, onLookup }) {
       <h2>Davao City’s emergency road network</h2>
       <p className="network-summary">
         <strong>{count(nodes, 'hospital')}</strong> hospitals, <strong>{count(nodes, 'station')}</strong> ambulance
-        stations and <strong>{count(nodes, 'barangay')}</strong> barangays, joined by <strong>{edges.length}</strong>{' '}
+        stations and <strong>{count(nodes, 'district')}</strong> districts, joined by <strong>{edges.length}</strong>{' '}
         roads. Hover a road to see its drive time and distance.
       </p>
 

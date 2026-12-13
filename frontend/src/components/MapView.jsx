@@ -10,10 +10,10 @@ import { COLORS } from '../theme.js'
 import { AMBULANCE_SVG, placeIconSvg } from '../icons.js'
 
 const DAVAO_CENTER = [7.07, 125.6]
-const SIZES = { hospital: 22, station: 22, barangay: 14 }
-// Labels sit on different sides by type, so a station and the barangay or
+const SIZES = { hospital: 22, station: 22, district: 14 }
+// Labels sit on different sides by type, so a station and the district or
 // hospital next to it don't print their names on top of each other.
-const LABEL_SIDE = { hospital: 'right', station: 'left', barangay: 'top' }
+const LABEL_SIDE = { hospital: 'right', station: 'left', district: 'top' }
 function labelOffset(type) {
   const gap = SIZES[type] / 2 + 2
   return { right: [gap, 0], left: [-gap, 0], top: [0, -gap] }[LABEL_SIDE[type]]
@@ -110,7 +110,7 @@ export default function MapView({ graph, positions, highlight, selectedName, onS
           key={n.name}
           position={[n.lat, n.lng]}
           icon={nodeIcon(n.type, { selected: isSelected, dim: focused && !showLabel })}
-          zIndexOffset={n.type === 'barangay' ? 0 : 500}
+          zIndexOffset={n.type === 'district' ? 0 : 500}
           eventHandlers={{
             click: () => onSelectNode(n.name),
             add: (e) => {

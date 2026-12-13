@@ -1,5 +1,5 @@
 """Group members: <MEMBERS>
-Dispatch: nearest station → incident barangay → nearest qualifying hospital.
+Dispatch: nearest station → incident district → nearest qualifying hospital.
 
 Roads are undirected, so the time from X to the incident equals the time
 from the incident to X. One Dijkstra run from the incident therefore answers
@@ -41,8 +41,8 @@ def dispatch(graph, table, incident, severity):
     record = table.get(incident)
     if record is None:
         raise DispatchError(f"unknown place '{incident}'")
-    if record["type"] != "barangay":
-        raise DispatchError(f"'{record['name']}' is a {record['type']}; incidents happen at barangays")
+    if record["type"] != "district":
+        raise DispatchError(f"'{record['name']}' is a {record['type']}; incidents happen at districts")
     if severity not in MIN_LEVEL:
         raise DispatchError(f"severity must be minor, serious or critical, not '{severity}'")
     incident = record["name"]

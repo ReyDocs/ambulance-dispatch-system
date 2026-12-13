@@ -23,9 +23,9 @@ def valid_network():
         {"name": "H2", "type": "hospital", "level": 2},
         {"name": "H3", "type": "hospital", "level": 3},
         {"name": "S", "type": "station"},
-        {"name": "B1", "type": "barangay"},
-        {"name": "B2", "type": "barangay"},
-        {"name": "B3", "type": "barangay"},
+        {"name": "B1", "type": "district"},
+        {"name": "B2", "type": "district"},
+        {"name": "B3", "type": "district"},
     ]
     for node in nodes:
         node.update({"lat": 7.0, "lng": 125.6, "district": "D", "address": "A"})
@@ -52,7 +52,7 @@ def test_valid_network_loads(tmp_path):
 
 def test_rejects_disconnected_graph(tmp_path):
     data = valid_network()
-    data["nodes"].append({"name": "Island", "type": "barangay", "lat": 0, "lng": 0,
+    data["nodes"].append({"name": "Island", "type": "district", "lat": 0, "lng": 0,
                           "district": "D", "address": "A"})
     with pytest.raises(NetworkDataError, match="Island"):
         load(write(tmp_path, data))
@@ -93,12 +93,12 @@ def test_empty_file_suggests_sample(tmp_path):
 
 # --- Smoke test on the sample data ---
 
-def test_sample_network_dispatches_every_barangay_and_severity():
+def test_sample_network_dispatches_every_district_and_severity():
     graph, table = load(SAMPLE)
     assert kruskal(graph)["total_km"] > 0
-    barangays = [n for n in graph.nodes() if table.get(n)["type"] == "barangay"]
-    assert barangays
-    for name in barangays:
+    districts = [n for n in graph.nodes() if table.get(n)["type"] == "district"]
+    assert districts
+    for name in districts:
         for severity, min_level in (("minor", 1), ("serious", 2), ("critical", 3)):
             result = dispatch(graph, table, name, severity)
             assert table.get(result["hospital"])["level"] >= min_level
