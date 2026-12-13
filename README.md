@@ -44,7 +44,13 @@ python3 -m venv .venv                      # first time only
 
 On Windows, use `.venv\Scripts\` in place of `.venv/bin/`.
 
-Until the real `network.json` is built from `data/nodes.csv` and `data/edges.csv` (see `backend/tools/build_network.py`), it is empty and the backend refuses to start. Run it on the sample network instead, whose numbers are invented and for development only:
+The backend loads the real Davao City network from `data/network.json`, which is generated from `data/nodes.csv` and `data/edges.csv`. After changing the CSV files, rebuild it from `backend/`:
+
+```bash
+python3 tools/build_network.py --offline   # validate the CSVs and rewrite network.json
+```
+
+Edit the CSV files, not `network.json`: every rebuild overwrites it. To run on the invented sample network instead (development only):
 
 ```bash
 NETWORK_FILE=data/network.sample.json .venv/bin/uvicorn main:app --reload

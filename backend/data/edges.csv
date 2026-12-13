@@ -1,9 +1,9 @@
 from,to,minutes,km
-Poblacion,Agdao,30,2.1
+Poblacion,Agdao,6,2.6
 Poblacion,Talomo,15,8.5
 Poblacion,Buhangin,24,13.4
 Poblacion,Southern Philippines Medical Center,8,3.8
-Poblacion,Davao Doctors Hospital,2,1
+Poblacion,Davao Doctors Hospital,2,1.0
 Poblacion,San Pedro Hospital,11,0.75
 Poblacion,Cayetano B. Bangoy Sr. Fire Station,8,0.2
 Agdao,Buhangin,20,11.3
@@ -15,18 +15,18 @@ Buhangin,Bunawan,21,14.3
 Buhangin,Tugbok,47,31.1
 Bunawan,Specialists' Primary Care of Ilang,7,4.8
 Talomo,Brokenshire Medical Center,15,8.5
-Talomo,Toril,11,7
+Talomo,Toril,11,7.0
 Talomo,Tugbok,18,13.7
 Talomo,Southern Philippines Medical Center,22,14.1
 Talomo,Davao Doctors Hospital,13,7.6
-Toril,Central 911 Toril Satellite Station (CDRRMO),2,1
-Toril,Malta Medical Center,4,2
-Toril,Baguio,47,33
+Toril,Central 911 Toril Satellite Station (CDRRMO),2,1.0
+Toril,Malta Medical Center,4,2.0
+Toril,Baguio,47,33.0
 Tugbok,Calinan,10,8.3
 Tugbok,Baguio,20,15.2
 Tugbok,Brokenshire Medical Center,32,19.7
 Baguio,Calinan,13,7.3
-Calinan,Central Calinan Satellite Station,2,1
+Calinan,Central Calinan Satellite Station,2,1.0
 Southern Philippines Medical Center,Davao Doctors Hospital,10,4.5
 Davao Medical School Foundation Hospital,Cabantian Central Satellite Station,15,9.2
 Brokenshire Medical Center,Central 911 Toril Satellite Station (CDRRMO),26,17.5
