@@ -1,13 +1,22 @@
 /* Group members: <MEMBERS> */
 // The 3D graph page (#/graph): the road network on its own, without the map
 // or the side panel. Drag to orbit, scroll to zoom, right-drag to pan.
+// Layout follows the "3D Graph" frame in the DAVEM Figma file: a dark grid
+// backdrop with a red and a blue glow, a centred title, and a key along the
+// bottom.
 
 import { Component, Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/inter/wght-italic.css'
 import { getGraph } from '../api.js'
-import { COLORS, TYPE_LABELS } from '../theme.js'
 import GraphScene from './GraphScene.jsx'
-import PlaceIcon from './PlaceIcon.jsx'
+// Same grid and glows as the landing page (both frames share them in Figma).
+import Backdrop from '../pages/landing/Backdrop.jsx'
+import '../pages/landing/landing.css'
+import stationMark from '../assets/graph/legend-station.svg'
+import districtMark from '../assets/graph/legend-district.svg'
+import roadMark from '../assets/graph/legend-road.svg'
 
 // If WebGL fails (old browser, graphics off), say so instead of a blank page.
 class SceneBoundary extends Component {
@@ -48,14 +57,10 @@ export default function GraphPage() {
     }
   }, [hovered])
 
-  const counts = graph && {
-    hospital: graph.nodes.filter((n) => n.type === 'hospital').length,
-    station: graph.nodes.filter((n) => n.type === 'station').length,
-    district: graph.nodes.filter((n) => n.type === 'district').length,
-  }
-
   return (
     <div className="graph-page">
+      <Backdrop />
+
       <div
         className="graph-canvas"
         role="img"
@@ -63,7 +68,12 @@ export default function GraphPage() {
       >
         {graph && (
           <SceneBoundary>
-            <Canvas shadows="percentage" camera={{ position: [0, 150, 118], fov: 40, near: 1, far: 1000 }} onPointerMissed={() => setHovered(null)}>
+            <Canvas
+              shadows="percentage"
+              gl={{ alpha: true }}
+              camera={{ position: [0, 150, 118], fov: 40, near: 1, far: 1000 }}
+              onPointerMissed={() => setHovered(null)}
+            >
               <Suspense fallback={null}>
                 <GraphScene
                   graph={graph}
@@ -80,46 +90,55 @@ export default function GraphPage() {
         )}
       </div>
 
-      <header className="graph-header">
-        <a className="back-link" href="#/">Back to the map</a>
-        <h1>Road network in 3D</h1>
+      <a className="graph-back" href="#/">Go back</a>
+
+      <header className="graph-title">
+        <h1>3D Graph View</h1>
         {graph && (
-          <p>
-            {graph.nodes.length} places joined by {graph.edges.length} roads. Drag to orbit, scroll to zoom, right-drag to
-            pan. Hover a place or road for details.
-          </p>
+          <>
+            <p>
+              {graph.nodes.length} places connected by {graph.edges.length} roads.
+            </p>
+            <p className="graph-help">Drag to orbit, Scroll to zoom, and hover a place or road for details</p>
+          </>
         )}
         {!graph && !error && <p>Loading the road network…</p>}
         {error && <p className="error" role="alert">{error}</p>}
-
-        {graph && (
-          <div className="graph-controls">
-            <button className="button-quiet" aria-pressed={rotating} onClick={() => setRotating((r) => !r)}>
-              {rotating ? 'Stop rotating' : 'Rotate'}
-            </button>
-            <button className="button-quiet" aria-pressed={showNames} onClick={() => setShowNames((s) => !s)}>
-              {showNames ? 'Hide names' : 'Show names'}
-            </button>
-            <button className="button-quiet" onClick={() => controls.current?.reset()}>Reset view</button>
-          </div>
-        )}
       </header>
 
-      {counts && (
-        <div className="legend" aria-label="Key">
-          {['hospital', 'station', 'district'].map((type) => (
-            <div key={type} className="legend-row">
-              <span className="legend-mark"><PlaceIcon type={type} size={type === 'district' ? 12 : 16} /></span>
-              {TYPE_LABELS[type]} ({counts[type]})
-            </div>
-          ))}
-          <div className="legend-row">
-            <svg className="legend-mark" width="22" height="8" aria-hidden="true">
-              <line x1="2" y1="4" x2="20" y2="4" stroke={COLORS.road} strokeWidth="4" strokeLinecap="round" />
-            </svg>
-            Road
-          </div>
+      {graph && (
+        <div className="graph-controls">
+          <button className="button-quiet" aria-pressed={rotating} onClick={() => setRotating((r) => !r)}>
+            {rotating ? 'Stop rotating' : 'Rotate'}
+          </button>
+          <button className="button-quiet" aria-pressed={showNames} onClick={() => setShowNames((s) => !s)}>
+            {showNames ? 'Hide names' : 'Show names'}
+          </button>
+          <button className="button-quiet" onClick={() => controls.current?.reset()}>Reset view</button>
         </div>
+      )}
+
+      {graph && (
+        <ul className="graph-key" aria-label="Key">
+          <li>
+            <span className="graph-key-mark graph-key-hospital" aria-hidden="true">H</span>
+            Hospital
+          </li>
+          <li>
+            <img className="graph-key-mark" src={stationMark} alt="" width="37" height="37" />
+            Stations
+          </li>
+          <li>
+            <img className="graph-key-mark" src={districtMark} alt="" width="37" height="37" />
+            Districts
+          </li>
+          <li>
+            <span className="graph-key-mark graph-key-road">
+              <img src={roadMark} alt="" width="80" height="8" />
+            </span>
+            Roads
+          </li>
+        </ul>
       )}
     </div>
   )

@@ -8,15 +8,26 @@
 import { useEffect, useState } from 'react'
 import { getNode } from '../api.js'
 import { TABLE_SIZE, TYPE_LABELS } from '../theme.js'
-import PlaceIcon from './PlaceIcon.jsx'
 import LevelBars from './LevelBars.jsx'
 
+// [key, label, format?]. A district node's `district` field is its own name,
+// so that row is left out for districts.
 const FIELDS = [
   ['district', 'District'],
   ['address', 'Address'],
   ['level', 'Hospital level'],
   ['beds', 'Beds'],
+  ['lat', 'Latitude', (v) => v.toFixed(4)],
+  ['lng', 'Longitude', (v) => v.toFixed(4)],
 ]
+
+const shownFields = (record) =>
+  FIELDS.filter(([key]) => record[key] !== undefined && !(key === 'district' && record.district === record.name))
+
+const formatValue = (value, format) => {
+  if (format) return format(value)
+  return typeof value === 'number' ? value.toLocaleString() : String(value)
+}
 
 // --- Every place's bucket, fetched once per network ---
 
@@ -126,20 +137,17 @@ export default function NodeInfoCard({ graph, name }) {
   return (
     <article className="record" aria-live="polite">
       <header className="record-title">
-        <PlaceIcon type={record.type} size={24} />
-        <div>
-          <h3>{record.name}</h3>
-          <span className="record-type">{TYPE_LABELS[record.type]}</span>
-        </div>
+        <h3 className="gradient-text">{record.name}</h3>
+        <span className="record-type">{TYPE_LABELS[record.type]}</span>
       </header>
 
       <dl className="record-fields">
-        {FIELDS.filter(([key]) => record[key] !== undefined).map(([key, label]) => (
+        {shownFields(record).map(([key, label, format]) => (
           <div key={key}>
             <dt>{label}</dt>
             <dd>
               {key === 'level' && <LevelBars level={record.level} />}
-              {typeof record[key] === 'number' ? record[key].toLocaleString() : String(record[key])}
+              {formatValue(record[key], format)}
             </dd>
           </div>
         ))}

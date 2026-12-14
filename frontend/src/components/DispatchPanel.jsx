@@ -14,9 +14,9 @@ import TripStrip from './TripStrip.jsx'
 
 // level = the lowest hospital level that qualifies.
 const SEVERITIES = [
-  { id: 'minor', label: 'Minor', level: 1, note: 'Any hospital', hospitalNote: 'Nearest hospital' },
-  { id: 'serious', label: 'Serious', level: 2, note: 'Level 2 or 3', hospitalNote: 'Nearest level 2 or 3 hospital' },
-  { id: 'critical', label: 'Critical', level: 3, note: 'Level 3 only', hospitalNote: 'Nearest level 3 hospital' },
+  { id: 'minor', label: 'Minor', level: 1, note: 'Any Hospital', hospitalNote: 'Nearest hospital' },
+  { id: 'serious', label: 'Serious', level: 2, note: 'Level 2 or 3 Hospital', hospitalNote: 'Nearest level 2 or 3 hospital' },
+  { id: 'critical', label: 'Critical', level: 3, note: 'Level 3 Hospital', hospitalNote: 'Nearest level 3 hospital' },
 ]
 
 // Animation length grows with the leg's minutes, within limits.
@@ -27,7 +27,8 @@ const via = (path) => path.slice(1, -1)
 
 export default function DispatchPanel({ graph, positions, setHighlight }) {
   const [incident, setIncident] = useState('')
-  const [severity, setSeverity] = useState('serious')
+  const [severity, setSeverity] = useState('') // none until picked, as in the design
+  const [notice, setNotice] = useState('') // what to fix before dispatching
   const [result, setResult] = useState(null) // { dispatch, severity } as sent
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -72,6 +73,11 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
   }
 
   async function sendAmbulance() {
+    if (!incident || !severity) {
+      setNotice('Choose an emergency location and severity first.')
+      return
+    }
+    setNotice('')
     animation.current?.cancel()
     setError('')
     setResult(null)
@@ -119,30 +125,39 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
     )
   }
 
-  const status = result && {
+  const status = notice || (result && {
     leg1: `Ambulance heading to ${result.dispatch.leg1.path.at(-1)}`,
     leg2: `Patient on board, heading to ${result.dispatch.hospital}`,
     arrived: `Arrived at ${result.dispatch.hospital}`,
-  }[phase]
+  }[phase])
 
   return (
     <div className="panel">
-      <h2>Dispatch an ambulance</h2>
+      <header className="panel-head">
+        <h2 className="gradient-text">Dispatch an Ambulance</h2>
+        <p className="panel-intro">
+          Select a location of the emergency and select the severity level to dispatch an ambulance to the hospital
+          with the proper level based on the severity
+        </p>
+      </header>
 
       <div className="field">
-        <label htmlFor="dispatch-incident">Incident district</label>
+        <label htmlFor="dispatch-incident" className="visually-hidden">Incident district</label>
         <NodeSelect
           id="dispatch-incident"
           nodes={graph.nodes}
           types={['district']}
           value={incident}
-          onChange={setIncident}
-          placeholder="Where is the emergency?"
+          onChange={(name) => {
+            setIncident(name)
+            setNotice('')
+          }}
+          placeholder="Where is the Emergency?"
         />
       </div>
 
-      <fieldset className="field severity">
-        <legend>Severity</legend>
+      <fieldset className="severity">
+        <legend>Select Severity</legend>
         <div className="severity-options">
           {SEVERITIES.map((s) => (
             <label key={s.id} className="severity-option">
@@ -151,9 +166,12 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
                 name="severity"
                 value={s.id}
                 checked={severity === s.id}
-                onChange={() => setSeverity(s.id)}
+                onChange={() => {
+                  setSeverity(s.id)
+                  setNotice('')
+                }}
               />
-              <span className="severity-box">
+              <span className="severity-card">
                 <span className="severity-name">{s.label}</span>
                 <LevelBars level={s.level} />
                 <span className="severity-note">{s.note}</span>
@@ -163,13 +181,13 @@ export default function DispatchPanel({ graph, positions, setHighlight }) {
         </div>
       </fieldset>
 
-      <button className="button-dispatch" disabled={!incident || loading} onClick={sendAmbulance}>
-        {loading ? 'Finding the nearest ambulance…' : 'Dispatch ambulance'}
+      <button className="button-pill-red" disabled={loading} onClick={sendAmbulance}>
+        {loading ? 'Finding the nearest ambulance…' : 'START DISPATCH'}
       </button>
 
+      <p className="status-line" aria-live="polite">{status}</p>
       {error && <p className="error" role="alert">{error}</p>}
 
-      <p className="status" aria-live="polite">{status}</p>
       {trip}
       {phase === 'arrived' && (
         <button className="button-quiet" onClick={() => play(result.dispatch)}>Replay drive</button>

@@ -15,6 +15,9 @@ import { COLORS, TYPE_COLORS, TYPE_LABELS } from '../theme.js'
 import { placeIconSvg } from '../icons.js'
 
 const SPAN = 120 // world units across the widest side of the network
+// The page's backdrop colour (see .graph-page): the canvas is transparent
+// so the grid and glows show through, and the fog fades into the same colour.
+const BACKDROP = '#0a0000'
 const ICON_URLS = {
   hospital: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(placeIconSvg('hospital', 256))}`,
   station: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(placeIconSvg('station', 256))}`,
@@ -135,8 +138,7 @@ export default function GraphScene({ graph, rotating, showNames, hovered, onHove
 
   return (
     <>
-      <color attach="background" args={[COLORS.asphalt]} />
-      <fog attach="fog" args={[COLORS.asphalt, 160, 420]} />
+      <fog attach="fog" args={[BACKDROP, 160, 420]} />
       <ambientLight intensity={1.1} />
       <directionalLight
         position={[60, 120, 40]}
@@ -163,7 +165,8 @@ export default function GraphScene({ graph, rotating, showNames, hovered, onHove
         onPointerOut={() => hoveredRoad && onHover(null)}
       >
         <circleGeometry args={[SPAN * 0.85, 96]} />
-        <meshStandardMaterial color={COLORS.kerb} roughness={1} />
+        {/* See-through, so the page's grid backdrop stays visible under the network */}
+        <meshStandardMaterial color={BACKDROP} roughness={1} transparent opacity={0.45} depthWrite={false} />
       </mesh>
 
       {/* Roads */}

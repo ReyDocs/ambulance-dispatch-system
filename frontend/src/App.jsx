@@ -1,16 +1,20 @@
 /* Group members: <MEMBERS> */
 // Top-level layout and state: full-screen map plus a side panel with the
 // Overview | Dispatch | Route | Backbone tabs. Overview holds the Lookup.
+// Styled after the "Main system" frames of the DAVEM Figma file.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getGraph } from './api.js'
-import { ADDED_COLOR, COLORS, EMPTY_HIGHLIGHT, LEG1_COLOR, LEG2_COLOR, ROUTE_COLOR, SKIPPED_COLOR, TYPE_LABELS } from './theme.js'
+import { ADDED_COLOR, EMPTY_HIGHLIGHT, LEG1_COLOR, LEG2_COLOR, ROUTE_COLOR, SKIPPED_COLOR } from './theme.js'
 import MapView from './components/MapView.jsx'
 import OverviewPanel from './components/OverviewPanel.jsx'
 import RoutePanel from './components/RoutePanel.jsx'
 import DispatchPanel from './components/DispatchPanel.jsx'
 import BackbonePanel from './components/BackbonePanel.jsx'
-import PlaceIcon from './components/PlaceIcon.jsx'
+import PanelBackdrop from './components/PanelBackdrop.jsx'
+import stationMark from './assets/panel/legend-station.svg'
+import districtMark from './assets/panel/legend-district.svg'
+import roadMark from './assets/panel/legend-road.svg'
 
 const TABS = [
   { id: 'overview', label: 'Overview' },
@@ -19,40 +23,54 @@ const TABS = [
   { id: 'backbone', label: 'Backbone' },
 ]
 
-// Line keys shown in the legend for each tab, below the place types.
+// Line keys added to the map key for each tab, after the place types.
 const LEGEND_LINES = {
-  overview: [{ color: COLORS.road, label: 'Road (hover for minutes and km)' }],
+  overview: [],
   dispatch: [
-    { color: LEG1_COLOR, label: 'Leg 1: station to incident' },
-    { color: LEG2_COLOR, label: 'Leg 2: incident to hospital' },
+    { color: LEG1_COLOR, label: 'Leg 1, to incident' },
+    { color: LEG2_COLOR, label: 'Leg 2, to hospital' },
   ],
   route: [{ color: ROUTE_COLOR, label: 'Fastest route' }],
   backbone: [
-    { color: ADDED_COLOR, label: 'Added to the backbone' },
-    { color: SKIPPED_COLOR, label: 'Skipped, would close a loop', dashed: true },
+    { color: ADDED_COLOR, label: 'Added' },
+    { color: SKIPPED_COLOR, label: 'Skipped, loop', dashed: true },
   ],
 }
 
-// --- Map legend: only what the current tab draws ---
+// --- Map key: the place types and roads, plus what the current tab draws ---
 
 function Legend({ tab }) {
   return (
-    <div className="legend" aria-label="Map key">
-      {['hospital', 'station', 'district'].map((type) => (
-        <div key={type} className="legend-row">
-          <span className="legend-mark"><PlaceIcon type={type} size={type === 'district' ? 12 : 16} /></span>
-          {TYPE_LABELS[type]}
-        </div>
-      ))}
+    <ul className={`map-key${LEGEND_LINES[tab].length ? ' has-lines' : ''}`} aria-label="Map key">
+      <li>
+        <span className="map-key-hospital" aria-hidden="true">H</span>
+        Hospital
+      </li>
+      <li>
+        <img src={stationMark} alt="" width="27.656" height="27.656" />
+        Stations
+      </li>
+      <li>
+        <img src={districtMark} alt="" width="27.656" height="27.656" />
+        Districts
+      </li>
+      <li>
+        <span className="map-key-line">
+          <img src={roadMark} alt="" width="59.7967" height="8" />
+        </span>
+        Roads
+      </li>
       {LEGEND_LINES[tab].map((line) => (
-        <div key={line.label} className="legend-row">
-          <svg className="legend-mark" width="22" height="8" aria-hidden="true">
-            <line x1="2" y1="4" x2="20" y2="4" stroke={line.color} strokeWidth="4" strokeLinecap="round" strokeDasharray={line.dashed ? '3 5' : undefined} />
-          </svg>
+        <li key={line.label}>
+          <span className="map-key-line">
+            <svg width="60" height="8" aria-hidden="true">
+              <line x1="0" y1="4" x2="60" y2="4" stroke={line.color} strokeWidth="8" strokeDasharray={line.dashed ? '8 6' : undefined} />
+            </svg>
+          </span>
           {line.label}
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
@@ -115,35 +133,43 @@ export default function App() {
       </div>
 
       <aside className="side-panel" ref={panelRef}>
-        <header className="brand">
-          <h1>Davao City Ambulance Dispatch</h1>
-          <a className="brand-link" href="#/graph">View the graph in 3D</a>
-        </header>
+        <PanelBackdrop />
+        <div className="side-panel-scroll">
+          {/* Not in the Figma frames: the way back to the other two pages. */}
+          <nav className="panel-links" aria-label="Pages">
+            <a href="#/">Home</a>
+            <a href="#/graph">View the graph in 3D</a>
+          </nav>
 
-        <nav className="tabs" role="tablist" aria-label="Modes" onKeyDown={onTabKey}>
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              id={`tab-${t.id}`}
-              role="tab"
-              aria-selected={tab === t.id}
-              aria-controls="tab-panel"
-              tabIndex={tab === t.id ? 0 : -1}
-              onClick={() => switchTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
+          <header className="brand">
+            <h1 className="gradient-text">Dispatch System</h1>
+          </header>
 
-        <section id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="tab-panel">
-          {loadError && <p className="error" role="alert">{loadError}</p>}
-          {!graph && !loadError && <p className="hint">Loading the road network…</p>}
-          {graph && tab === 'overview' && <OverviewPanel graph={graph} lookupName={lookupName} onLookup={setLookupName} />}
-          {graph && tab === 'dispatch' && <DispatchPanel {...panelProps} />}
-          {graph && tab === 'route' && <RoutePanel {...panelProps} />}
-          {graph && tab === 'backbone' && <BackbonePanel {...panelProps} />}
-        </section>
+          <nav className="tabs" role="tablist" aria-label="Modes" onKeyDown={onTabKey}>
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                id={`tab-${t.id}`}
+                role="tab"
+                aria-selected={tab === t.id}
+                aria-controls="tab-panel"
+                tabIndex={tab === t.id ? 0 : -1}
+                onClick={() => switchTab(t.id)}
+              >
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </nav>
+
+          <section id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="tab-panel">
+            {loadError && <p className="error" role="alert">{loadError}</p>}
+            {!graph && !loadError && <p className="hint">Loading the road network…</p>}
+            {graph && tab === 'overview' && <OverviewPanel graph={graph} lookupName={lookupName} onLookup={setLookupName} />}
+            {graph && tab === 'dispatch' && <DispatchPanel {...panelProps} />}
+            {graph && tab === 'route' && <RoutePanel {...panelProps} />}
+            {graph && tab === 'backbone' && <BackbonePanel {...panelProps} />}
+          </section>
+        </div>
       </aside>
     </div>
   )

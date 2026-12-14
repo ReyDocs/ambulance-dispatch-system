@@ -55,7 +55,10 @@ export default function BackbonePanel({ graph, positions, setHighlight }) {
 
   // --- Keep the road being checked in view in the list ---
   useEffect(() => {
-    if (shown > 0) listRef.current?.children[shown - 1]?.scrollIntoView({ block: 'nearest' })
+    // Scroll only the list (not the whole panel), keeping the current road mid-box.
+    const list = listRef.current
+    const item = list?.children[shown - 1]
+    if (item) list.scrollTop = item.offsetTop - (list.clientHeight - item.offsetHeight) / 2
   }, [shown])
 
   if (error) return <div className="panel"><p className="error" role="alert">{error}</p></div>
@@ -69,21 +72,37 @@ export default function BackbonePanel({ graph, positions, setHighlight }) {
     setPlaying(!playing || finished)
   }
 
+  const secondsLeft = Math.ceil((total - shown) / speed)
+  const unchecked = graph.edges.length - total
+
+  let stepText
+  if (playing) stepText = 'Simulation running…'
+  else if (finished) stepText = <>Step {total} of {total} · {round(builtKm)} km</>
+  else stepText = <>Step <strong>{shown}</strong> of {total}, <strong>{round(builtKm)} km</strong> of cable laid</>
+
   return (
     <div className="panel">
-      <h2>Communications backbone</h2>
-      <p className="hint">
-        Link every station, hospital and district with the least total cable, laid along roads. Roads are checked
-        shortest first. A road is skipped if both its ends are already linked, because it would close a loop.
-      </p>
+      <header className="panel-head">
+        <h2 className="gradient-text panel-title-sm">Communications Backbone</h2>
+        <p className="panel-intro">
+          Link every hospital, station, and district with the least amount of cable, laid along the roads. Shortest
+          roads are checked first, skipping if both of its ends are already linked to avoid loops
+        </p>
+      </header>
 
-      <div className="controls">
-        <button className="button-primary" onClick={togglePlay}>{playing ? 'Pause' : finished ? 'Replay' : 'Play'}</button>
-        <button className="button-quiet" onClick={() => { setPlaying(false); setShown(total) }} disabled={finished}>Skip to end</button>
-        <button className="button-quiet" onClick={() => { setPlaying(false); setShown(0) }} disabled={shown === 0}>Reset</button>
+      <div className="tiles">
+        <button className="tile tile-primary" onClick={togglePlay} aria-label={playing ? 'Pause' : undefined}>
+          {playing ? 'Running' : finished ? 'Replay' : 'Play'}
+        </button>
+        <button className="tile" onClick={() => { setPlaying(false); setShown(total) }} disabled={finished}>
+          Skip to End
+        </button>
+        <button className="tile" onClick={() => { setPlaying(false); setShown(0) }} disabled={shown === 0}>
+          Reset
+        </button>
       </div>
 
-      <div className="field speed">
+      <div className="speed">
         <label htmlFor="backbone-speed">Speed</label>
         <input
           id="backbone-speed"
@@ -91,43 +110,81 @@ export default function BackbonePanel({ graph, positions, setHighlight }) {
           min="1"
           max="12"
           value={speed}
+          style={{ '--fill': `${((speed - 1) / 11) * 100}%` }}
           onChange={(e) => setSpeed(Number(e.target.value))}
-          aria-valuetext={`${speed} roads a second`}
+          aria-valuetext={`${speed} roads per second`}
         />
-        <output htmlFor="backbone-speed">{speed} roads a second</output>
+        <output htmlFor="backbone-speed">{speed} roads per second</output>
+        <p className="speed-step">{stepText}</p>
       </div>
 
-      <p className="backbone-count">
-        Step <strong>{shown}</strong> of {total}, <strong>{round(builtKm)} km</strong> of cable laid
-      </p>
-
-      <ol className="road-list" ref={listRef} aria-label="Roads, shortest first">
-        {data.steps.map((step, i) => {
-          const state = i >= shown ? 'pending' : step.action
-          return (
-            <li key={i} className={`road road-${state}${i === shown - 1 ? ' is-current' : ''}`}>
-              <span className="road-rank">{i + 1}</span>
-              <span className="road-name">{step.from} – {step.to}</span>
-              <span className="road-km">{step.km} km</span>
-              <span className="road-state">
-                {state === 'added' && 'Added'}
-                {state === 'skipped' && 'Skipped, would close a loop'}
-              </span>
-            </li>
-          )
-        })}
-      </ol>
+      {shown > 0 && (
+        <section className="sim-box" aria-label="Roads, shortest first">
+          <div className="sim-box-head" role="status">
+            {finished ? (
+              <>
+                <h3>Backbone simulation complete</h3>
+                <p>{total} roads checked. See the network totals below.</p>
+              </>
+            ) : playing ? (
+              <>
+                <h3>Checking {total} roads…</h3>
+                <p>About {secondsLeft} {secondsLeft === 1 ? 'second' : 'seconds'} left</p>
+              </>
+            ) : (
+              <>
+                <h3>Paused at road {shown} of {total}</h3>
+                <p>Press Play to carry on.</p>
+              </>
+            )}
+          </div>
+          <ol className="road-list" ref={listRef}>
+            {data.steps.map((step, i) => {
+              const state = i >= shown ? 'pending' : step.action
+              return (
+                <li key={i} className={`road road-${state}${i === shown - 1 ? ' is-current' : ''}`}>
+                  <span className="road-rank">{i + 1}</span>
+                  <span className="road-name">{step.from} – {step.to}</span>
+                  <span className="road-km">{step.km} km</span>
+                  <span className="road-state">
+                    {state === 'added' && 'Added'}
+                    {state === 'skipped' && 'Skipped, would close a loop'}
+                  </span>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+      )}
 
       {finished && (
-        <p className="backbone-summary" role="status">
-          <strong>{data.edges.length} links</strong> join all {graph.nodes.length} places using{' '}
-          <strong>{round(data.total_km)} km</strong> of cable. Laying cable along every road would take{' '}
-          {round(data.all_km)} km, so the backbone saves <strong>{round(data.all_km - data.total_km)} km</strong>.
-          {graph.edges.length > total && (
-            <> The last {graph.edges.length - total} {graph.edges.length - total === 1 ? 'road was' : 'roads were'} never
-            checked: once every place is linked, no longer road can be needed.</>
-          )}
-        </p>
+        <>
+          <dl className="backbone-totals">
+            <div>
+              <dt className="gradient-text">Links joined</dt>
+              <dd>{data.edges.length} links</dd>
+            </div>
+            <div>
+              <dt className="gradient-text">Cable laid</dt>
+              <dd>{round(data.total_km)} km</dd>
+            </div>
+            <div>
+              <dt className="gradient-text">Initial Cable Length</dt>
+              <dd>{round(data.all_km)} km</dd>
+            </div>
+            <div>
+              <dt className="gradient-text">Cable Length Saved</dt>
+              <dd>{round(data.all_km - data.total_km)} km</dd>
+            </div>
+          </dl>
+          <p className="backbone-note">
+            Joins all {graph.nodes.length} places. The initial length is cable along every road.
+            {unchecked > 0 && (
+              <> The last {unchecked} {unchecked === 1 ? 'road was' : 'roads were'} never checked: once every place
+              is linked, no longer road can be needed.</>
+            )}
+          </p>
+        </>
       )}
     </div>
   )

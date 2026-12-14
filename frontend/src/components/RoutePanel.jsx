@@ -15,6 +15,7 @@ export default function RoutePanel({ graph, positions, setHighlight }) {
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [notice, setNotice] = useState('') // what to fix before searching
   const [progress, setProgress] = useState({ segment: 0, fraction: 0 })
   const animation = useRef(null)
 
@@ -26,6 +27,11 @@ export default function RoutePanel({ graph, positions, setHighlight }) {
   // --- Find and draw the route ---
 
   async function findRoute() {
+    if (!from || !to || from === to) {
+      setNotice('Choose two different places to preview a route.')
+      return
+    }
+    setNotice('')
     animation.current?.cancel()
     setError('')
     setResult(null)
@@ -60,29 +66,36 @@ export default function RoutePanel({ graph, positions, setHighlight }) {
 
   const fillOf = (i) => (i < progress.segment ? 1 : i === progress.segment ? progress.fraction : 0)
 
+  const pick = (setter) => (name) => {
+    setter(name)
+    setNotice('')
+  }
+
   return (
     <div className="panel">
-      <h2>Fastest route</h2>
-      <p className="hint">Pick any two places to find the quickest drive between them.</p>
+      <header className="panel-head">
+        <h2 className="gradient-text">Fastest Route</h2>
+        <p className="panel-intro panel-intro-narrow">Select any 2 places to find the quickest drive between them</p>
+      </header>
 
-      <div className="field">
-        <label htmlFor="route-from">From</label>
-        <NodeSelect id="route-from" nodes={graph.nodes} value={from} onChange={setFrom} placeholder="Choose a start" />
-      </div>
-      <div className="field">
-        <label htmlFor="route-to">To</label>
-        <NodeSelect id="route-to" nodes={graph.nodes} value={to} onChange={setTo} placeholder="Choose a destination" />
+      <div className="field-stack">
+        <div className="field">
+          <label htmlFor="route-from" className="visually-hidden">From</label>
+          <NodeSelect id="route-from" nodes={graph.nodes} value={from} onChange={pick(setFrom)} placeholder="Select a starting point" />
+        </div>
+        <div className="field">
+          <label htmlFor="route-to" className="visually-hidden">To</label>
+          <NodeSelect id="route-to" nodes={graph.nodes} value={to} onChange={pick(setTo)} placeholder="Select a destination" />
+        </div>
       </div>
 
-      <button className="button-primary" disabled={!from || !to || loading} onClick={findRoute}>
-        {loading ? 'Finding the route…' : 'Find fastest route'}
+      <button className="button-pill-red" disabled={loading} onClick={findRoute}>
+        {loading ? 'Finding the route…' : 'Find Fastest Route'}
       </button>
 
+      <p className="status-line" aria-live="polite">{notice}</p>
       {error && <p className="error" role="alert">{error}</p>}
 
-      {result && result.legs.length === 0 && (
-        <p className="hint">Start and destination are the same place, so there is nothing to drive.</p>
-      )}
       {result && result.legs.length > 0 && (
         <TripStrip
           stops={result.path.map((name) => ({ name, type: typeOf[name] }))}

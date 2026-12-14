@@ -1,0 +1,280 @@
+/* Group members: <MEMBERS> */
+/* Landing page, from the DAVEM Figma design (1440 × 1198 frame). Sizes
+   scale down from the 1440px design with clamp(). Everything is scoped
+   under .landing so it never leaks into the map or 3D pages. */
+
+/* --- Tokens --- */
+
+.landing {
+  --landing-bg: #0a0000;
+  --landing-text: #ffffff;
+  --davem-blue: #002bff;
+  --davem-periwinkle: #6d7dff;
+  --davem-indigo: #14005b;
+  --davem-gradient: linear-gradient(110deg, var(--davem-blue) 5.86%, var(--davem-periwinkle) 59.9%, var(--davem-indigo) 144.55%);
+  --glass-tint: linear-gradient(115deg, rgb(0 43 255 / 0.5) 5.86%, rgb(109 125 255 / 0.5) 59.9%, rgb(20 0 91 / 0.5) 144.55%);
+  --glass-base: rgb(217 217 217 / 0.2);
+  --glass-edge: rgb(255 255 255 / 0.22);
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--landing-bg);
+  color: var(--landing-text);
+  font-family: var(--font-display);
+  font-variant-numeric: normal;
+}
+
+/* --- Shared pieces --- */
+
+.landing .gradient-text {
+  background-image: var(--davem-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing .glass {
+  background: var(--glass-tint), var(--glass-base);
+  border: 1px solid var(--glass-edge);
+  border-radius: 38px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--davem-periwinkle);
+  outline-offset: 3px;
+}
+
+/* --- Backdrop --- */
+
+.landing__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.landing__grid {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: max(2156px, 150%);
+  height: 100%;
+  min-height: 1198px;
+  object-fit: cover;
+  opacity: 0.09;
+}
+
+/* The glow SVGs carry their own size (ellipse plus blur margin); only their
+   placement is set here, measured from the design frame's corners. */
+.landing__glow {
+  position: absolute;
+  will-change: transform;
+}
+.landing__glow img { display: block; }
+
+/* The red glow's loader look: centred on the same point as the landing
+   look, hidden until the loader shows it. */
+.landing__glow .landing__glow-loader-look {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.landing__glow--red {
+  left: -1427px;
+  top: calc(38.7% - 289px);
+}
+
+.landing__glow--blue {
+  right: -1592px;
+  top: -1440px;
+}
+
+/* --- Loader --- */
+
+.landing__loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Clips the counter so it can slide up out of view. */
+.landing__loader-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.landing__counter {
+  display: block;
+  font-size: clamp(96px, 17vw, 245px);
+  font-weight: 700;
+  line-height: 1.18;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Nav --- */
+
+.landing__nav {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  height: 68px;
+  margin-top: 20px;
+  padding: 0 15px;
+}
+
+.landing__brand {
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 190px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.landing__brand-name {
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 35px;
+}
+
+.landing__brand-tagline {
+  font-size: 10px;
+  white-space: nowrap;
+  line-height: 18px;
+}
+
+.landing__links {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 36px;
+  height: 40px;
+}
+
+.landing__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--landing-text);
+  font: 500 15px/18px var(--font-display);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.landing__link:hover:not([aria-disabled="true"]) { opacity: 0.75; }
+.landing__link[aria-disabled="true"] { cursor: default; }
+
+/* --- Hero --- */
+
+.landing__hero {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Extra bottom padding lifts the block to where the design has it. */
+  padding: 48px 24px 128px;
+  text-align: center;
+}
+
+.landing__title {
+  margin: 0;
+  font-size: clamp(64px, 10.3vw, 148px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* Clips the title so it can rise up from below its own baseline. */
+.landing__title-mask {
+  display: block;
+  overflow: hidden;
+}
+.landing__title-text { display: inline-block; }
+
+.landing__subtitle {
+  max-width: 884px;
+  margin-top: 18px;
+  font-size: clamp(20px, 2.7vw, 39px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px clamp(24px, 16.8vw, 242px);
+  margin-top: clamp(48px, 8.75vw, 126px);
+}
+
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 233px;
+  height: 56px;
+  padding: 0 24px;
+  color: var(--landing-text);
+  font-size: clamp(16px, 1.46vw, 21px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.glass-button:hover {
+  transform: translateY(-2px);
+  border-color: rgb(255 255 255 / 0.45);
+  box-shadow: 0 10px 32px -8px rgb(0 43 255 / 0.6);
+}
+.glass-button:active { transform: translateY(0); }
+
+/* --- Credit --- */
+
+.landing__credit {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px 76px;
+  font-size: clamp(14px, 1.74vw, 25px);
+  font-style: italic;
+  text-align: center;
+}
+
+/* --- Small screens --- */
+
+@media (max-width: 640px) {
+  .landing__nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    height: auto;
+    gap: 8px;
+  }
+  .landing__brand { justify-self: center; }
+  .landing__credit { padding-bottom: 40px; }
+}

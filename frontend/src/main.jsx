@@ -4,7 +4,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import Root from './Root.jsx'
-import '@fontsource-variable/overpass'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/inter/wght-italic.css'
 import 'leaflet/dist/leaflet.css'
 import './styles/app.css'
 
